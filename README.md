@@ -29,6 +29,7 @@ bash capi-furia/build.sh
 - `2city.js`: mapa, ruas e prédios
 - `2load.js`: carregamento dos quarteirões
 - `3life.js`: carros, pedestres, trânsito e polícia
+- `3viva.js`: gangues, socorro, incêndios, crimes e lazer
 - `4game.js`: jogador, missões e lojas
 - `5ui.js`: tela, mapa e controles
 

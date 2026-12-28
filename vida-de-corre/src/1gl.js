@@ -6,18 +6,23 @@ uniform mat4 VP,SM;uniform float T;out vec3 W,N;out vec3 C;out vec2 U;out vec4 S
 vec3 up(float f){return vec3(floor(f/65536.),floor(mod(f,65536.)/256.),mod(f,256.))/255.;}
 void rt(inout vec3 q,inout vec3 m,vec2 o,float a){float c=cos(a),s=sin(a);q.xy-=o;q.xy=vec2(q.x*c-q.y*s,q.x*s+q.y*c)+o;m.xy=vec2(m.x*c-m.y*s,m.x*s+m.y*c);}
 void main(){vec3 q=p,m=n.xyz;int k=int(n.w*127.+.5);M=int(c.a*255.+.5);K=float(k);C=c.rgb;U=u;FL=i1.z;LY=p.y;
-if(i1.w>.001&&i0.w>-90.){int ps=int(i3.z+.5);float A=i3.y,v=i3.w;
- if(k==1||k==2||k==7||k==8){float sd=(k==1||k==7)?0.:3.14159,ph=i3.x+sd,h=sin(ph)*A,kn=-(.06+max(0.,cos(ph))*A*1.35+A*A*.25);
-  if(ps==3){h=1.95;kn=-2.5;}if(ps==6){h=1.2;kn=-1.45;}if(ps==7){h=sd>1.?.35:-.2;kn=sd>1.?-.7:-.15;}if(ps==2){h=sd>1.?-.35:.4;kn=-.35;}if(ps==1&&A<.1){h=sd>1.?-.22:.28;kn=-.15;}
-  if(k>6)rt(q,m,vec2(0.,.5),kn);rt(q,m,vec2(0.,.93),h);}
- else{if(k==3||k==4||k==9||k==10){bool r=k==4||k==10;float ph=i3.x+(r?0.:3.14159),h=sin(ph)*A*.95,e=.22+A*1.15;
-  if(ps==1){h=1.42;e=.12;}if(ps==2){h=r?mix(.7,1.62,v):.95;e=r?mix(2.,.05,v):1.9;}if(ps==3){h=2.5;e=1.5;}if(ps==4&&r){h=1.15;e=.95;}if(ps==5&&!r){h=2.75+sin(T*9.)*.28;e=.35;}if(ps==6){h=.95;e=.35;}if(ps==7){h=r?2.3:-.7;e=.5;}if(ps==8){h=i3.x+(r?0.:3.14159);e=.2;}
+if(i1.w>.001){int ps=int(i3.z+.5);float A=i3.y,v=i3.w,dy=0.,g0=i3.x;
+ if(ps==20){if((M==32||M==33||M==30||M==12||M==24||M==25)&&p.y>.3){float d=sin(p.x*3.3+g0)*sin(p.z*4.1+g0*2.3+p.y*2.)+.3*sin(p.x*9.+g0*5.);q-=m*v*.3*smoothstep(.0,.7,d);q.y-=v*.1*smoothstep(.6,1.6,p.y)*(.5+.5*sin(p.x*2.+g0));q.x*=1.-v*.07*(.5+.5*sin(g0+p.z*2.));}K=100.+v;}
+ else{
+ if(k==1||k==2||k==7||k==8){bool R=k==2||k==8;float sd=R?3.14159:0.,ph=g0+sd,s=sin(ph),c=cos(ph),h=s*A*.86+A*A*.2,kn=-(.09+A*1.3*smoothstep(-.3,1.,cos(ph-.35))+A*.35*max(0.,-s)),w=1.-smoothstep(-.5,.45,c),ft=-(h+kn)*mix(.2,.85,w)-A*.75*max(0.,-s)*w;
+  if(ps>0&&ps!=4&&ps!=5&&ps!=9&&ps!=13&&ps!=14&&ps!=15&&!(ps==1&&A>.1))ft=0.;
+  if(ps==3){h=1.95;kn=-2.5;}if(ps==6){h=1.2;kn=-1.45;}if(ps==7){h=R?.4:-.18;kn=R?-.85:-.2;}if(ps==2){h=R?-.35:.42;kn=-.38;}if(ps==1&&A<.1){h=R?-.24:.3;kn=-.18;}
+  if(ps==11){h=1.5;kn=-1.5;}if(ps==12){h=R?-.1:1.5;kn=-1.6;}if(ps==10){float z=T*7.+g0;h=(R?1.:-1.)*sin(z)*.32+.15;kn=-.3-.3*abs(cos(z));}
+  if(k>6){if(p.y<.16)rt(q,m,vec2(0.,.11),ft);rt(q,m,vec2(0.,.5),kn);}rt(q,m,vec2(0.,.93),h);}
+ else{if(k==3||k==4||k==9||k==10){bool r=k==4||k==10;float ph=g0+(r?0.:3.14159),h=sin(ph)*A*.8-.06+A*.1,e=.28+A*A*1.25+A*.22*sin(ph);q.z+=(r?1.:-1.)*max(0.,1.42-p.y)*.1;
+  if(ps==1){h=1.42;e=.12;}if(ps==2){h=r?mix(.7,1.62,v):.95;e=r?mix(2.,.05,v):1.9;}if(ps==3){h=2.5;e=1.5;}if(ps==4&&r){h=1.15;e=.95;}if(ps==5&&!r){h=2.75+sin(T*9.)*.28;e=.35;}if(ps==6){h=.95;e=.35;}if(ps==7){h=r?2.3:-.7;e=.5;}if(ps==8){h=g0+(r?0.:3.14159);e=.2;}
+  if(ps==9){h=2.85;e=.3;}if(ps==10){h=1.2+sin(T*7.+g0+(r?0.:3.1))*.9;e=1.2;}if(ps==11){h=.55;e=.9;}if(ps==12){h=.95+sin(T*6.)*.12;e=.45;}if(ps==13&&r){h=.55+sin(T*3.1+g0*7.)*.35;e=1.35;}if(ps==14){h=.72;e=.75;}if(ps==15&&r){h=.75;e=2.35;}if(ps==16){h=r?1.35+sin(T*5.)*.15:1.1;e=.5;}
   if(k>8)rt(q,m,vec2(0.,1.15),e);rt(q,m,vec2(0.,1.42),h);if(ps==1||(ps==2&&r)){float d=q.x*.32;q.z+=r?-d:d;}}
-  if(q.y>.6&&k!=5&&k!=6){float t=sin(i3.x)*A*.26+(ps==2?.35*v:0.),c1=cos(t),s1=sin(t);if(A>0.||ps>0){q.xz=vec2(q.x*c1-q.z*s1,q.x*s1+q.z*c1);m.xz=vec2(m.x*c1-m.z*s1,m.x*s1+m.z*c1);}}}
- q.y+=abs(cos(i3.x))*A*.06-(ps==3?.5:0.);if(ps==3)rt(q,m,vec2(0.,.4),-.5);
+  if(p.y>.6&&k!=5&&k!=6){float hd=k==0?1.-smoothstep(1.4,1.55,p.y):1.,t=(-sin(g0)*A*.26*min(1.,(p.y-.85)*3.)+(ps==2?.35*v:0.))*hd,c1=cos(t),s1=sin(t);q.xz=vec2(q.x*c1-q.z*s1,q.x*s1+q.z*c1);m.xz=vec2(m.x*c1-m.z*s1,m.x*s1+m.z*c1);rt(q,m,vec2(0.,.95),-A*A*.2-(ps==12?.35:0.));}}
+ if(k!=5&&k!=6){dy=A*.045*cos(g0*2.)-(ps==3?.5:ps==11?.42:ps==12?.42:0.)+(ps==10?abs(sin(T*7.+g0))*.05:0.);q.y+=dy;q.z+=sin(g0)*A*.035;if(ps==3)rt(q,m,vec2(0.,.4),-.5);if(i1.x!=0.){float c1=cos(i1.x),s1=sin(i1.x);q.yz=vec2(q.y*c1-q.z*s1,q.y*s1+q.z*c1);}}}
  if(k==5){float a=T*34.;q=vec3(q.x*cos(a)-q.z*sin(a),q.y,q.x*sin(a)+q.z*cos(a));}
  if(k==6){float a=T*40.;q.xy=vec2((q.x+6.2)*cos(a)-(q.y-2.4)*sin(a)-6.2,(q.x+6.2)*sin(a)+(q.y-2.4)*cos(a)+2.4);}
- q*=i1.w;if(i1.y!=0.)rt(q,m,vec2(0.),i1.y);if(M>=20&&M<24)C=up(i2[M-20]);if(M==31||M==32)C=up(i2[0]);}
+ q*=i1.w;if(i1.y!=0.)rt(q,m,vec2(0.),i1.y);if(M>=20&&M<24)C=up(i2[M-20]);if(M>30&&M<34)C=up(i2[0]);}
 if(M==16||M==17){q.x+=sin(T*1.7+p.x*.7+p.z*.5)*.07*min(1.,p.y*.3);q.z+=cos(T*1.3+p.z*.8)*.05*min(1.,p.y*.3);}
 float a=i0.w,cs=cos(a),sn=sin(a);W=vec3(q.x*cs-q.z*sn,q.y,q.x*sn+q.z*cs)+i0.xyz;N=vec3(m.x*cs-m.z*sn,m.y,m.x*sn+m.z*cs);S=SM*vec4(W+N*.1,1.);gl_Position=VP*vec4(W,1.);}`;
 const FS=`#version 300 es
@@ -31,7 +36,7 @@ void main(){
  if(W.y>EY.y-9.)discard;
  // --- uma leitura de textura principal e uma secundaria ---
  float l1=7.,l2=3.,bk=0.;vec2 u1=W.xz*.2,u2=W.xz*.31;
- if(M==1){l1=2.;u1=W.xz*.36;l2=3.;u2=W.xz*.22;}else if(M==2){l1=C.b>.3&&C.b<.7?1.:0.;u1=W.xz*(l1>.5?.27:.24);l2=3.;u2=W.xz*.2;}
+ if(M==1){l1=2.;u1=W.xz*.36;l2=3.;u2=W.xz*.22;}else if(M==2){l1=C.b>.15&&C.b<.35?3.:C.b>.35&&C.b<.7?1.:0.;u1=W.xz*(l1>2.5?.21:l1>.5?.27:.24);l2=3.;u2=W.xz*.2;}
  else if(M==3){l1=4.;u1=W.xz*.3;}else if(M==4){l1=K==3.?8.:7.;u1=U*(K==3.?.5:.21);}else if(M==5){l1=5.;u1=U*.5;}else if(M==6){l1=6.;u1=U*.5;}else if(M==14){l1=2.;u1=U*.4;}else if(M==15||M==18){l1=3.;u1=W.xz*.25;}
  else if(M==16){l1=9.;u1=U;}else if(M==11){l1=12.;u1=W.xz*.45+W.y*.3;}else if(M==19){l1=11.;u1=U*.42;}
  vec4 t1=texture(TA,vec3(u1,l1)),t2=texture(TA,vec3(u2,l2));
@@ -40,7 +45,7 @@ void main(){
  vec3 b=C,E=vec3(0),n=normalize(N);float sp=0.,shn=60.,fz=0.,gr=t1.r;vec3 V=normalize(EY-W);if(dot(n,V)<0.&&M!=11&&M!=16&&M!=17)n=-n;vec4 bt=t1;
  if(M==1){float f=U.x+vn(W.xz*.13)*5.-2.5,g=smoothstep(.35,.65,U.y+(t1.g-.5)*.5+(vn(W.xz*.35)-.5)*.6);float big=vn(W.xz*.07);vec3 gg=mix(vec3(.13,.27,.06),vec3(.27,.38,.11),big*.6+t1.g*.4)*mix(vec3(1.),C*2.,.3);b=mix(C*(.55+.9*t2.r*.5+big*.2),gg*(t1.r*1.55+.05),g);bt=mix(t2,t1,g);bk=.9;float sd=1.-smoothstep(13.,20.,f+t2.r*4.);b=mix(b,vec3(.9,.76,.5)*(.62+.42*t2.r),sd);
   if(f<3.){vec4 w1=t1;float w=vn(W.xz*.22+vec2(T*.35,T*.2)),w2=vn(W.xz*.5-vec2(T*.3,-T*.42)),w3=vn(W.xz*1.3+vec2(T*.5,-T*.3));float e=f+sin(T*.7+W.x*.06+W.z*.05)*1.2;if(e<0.){float d=clamp(-e/60.,0.,1.);b=mix(vec3(.1,.58,.6),vec3(.01,.17,.34),sqrt(d));b+=(w*w2-.2)*.12;n=normalize(vec3((w-.5)+(w3-.5)*.6,1.7,(w2-.5)+(w3-.5)*.5));bk=0.;sp=2.2;fz=.5;b=mix(b,vec3(.95),smoothstep(-3.2,-.3,e)*(.3+.7*smoothstep(.38,.5,w3*.5+w2*.5)));}else b*=.68;}}
- else if(M==2){float we=C.r,hw=C.g*20.,x=U.x,big=vn(W.xz*.16),av=C.b;bk=.8;if(l1>.5){b=mix(vec3(.36,.35,.35),vec3(.46,.42,.38),t1.g)*(.25+.95*t1.r);b*=.82+.3*big;b=mix(b,vec3(.5,.31,.17)*t2.r,smoothstep(.66,.95,vn(W.xz*.5)*.8+t2.g*.25+.2*smoothstep(hw-2.6,hw,abs(x)))*we*.8);bk=1.4;}
+ else if(M==2){float we=C.r,hw=C.g*20.,x=U.x,big=vn(W.xz*.16),av=C.b;bk=.8;if(l1>2.5){float rt=abs(abs(x)-1.);b=vec3(.56,.37,.22)*(.35+.9*t1.r)*(.8+.35*big);b*=1.-.25*(1.-smoothstep(.15,.5,rt+vn(W.xz*.7)*.25));b=mix(b,vec3(.2,.3,.09)*(.5+t1.r),smoothstep(.55,.8,vn(W.xz*.9)*.7+.3*smoothstep(hw-2.2,hw,abs(x)))*step(.1,hw));bk=1.2;}else if(l1>.5){b=mix(vec3(.36,.35,.35),vec3(.46,.42,.38),t1.g)*(.25+.95*t1.r);b*=.82+.3*big;b=mix(b,vec3(.5,.31,.17)*t2.r,smoothstep(.66,.95,vn(W.xz*.5)*.8+t2.g*.25+.2*smoothstep(hw-2.6,hw,abs(x)))*we*.8);bk=1.4;}
   else{b=vec3(.175,.17,.178)*(.35+.85*t1.r);b*=.86+.32*big;float lane=av>.7?min(abs(abs(x)-4.2),abs(abs(x)-8.9)):abs(abs(x)-2.35);b*=1.+.16*(1.-smoothstep(.2,1.2,abs(lane-.75)));b=mix(b,vec3(.07),.45*smoothstep(.62,.86,vn(W.xz*.8+9.))*(1.-smoothstep(.0,1.3,lane)));
    float pt=vn(W.xz*.13+7.);b=mix(b,vec3(.12,.118,.125)*(.4+.9*t1.r),smoothstep(.79,.795,pt));b=mix(b,vec3(.33,.22,.13)*t2.r,step(.55,we)*smoothstep(.74,.86,vn(W.xz*.31+3.)*.85+t2.g*.2));}
   if(hw>0.){float wo=1.-(.25+we*.5)*smoothstep(.4,.7,vn(W.xz*2.1)*.6+t1.r*.35),mk=0.;if(l1<.5){if(av>.7){mk=max(ln(abs(x)-6.6,.08)*step(fract(U.y/8.),.45),ln(abs(x)-hw+.4,.08));b=mix(b,vec3(.86),mk*wo);mk=ln(abs(x)-1.5,.07);b=mix(b,vec3(.92,.66,.1),mk*wo);}else{mk=max(ln(x-.13,.055),ln(x+.13,.055)*step(fract(U.y/9.),.62));b=mix(b,vec3(.93,.66,.1),mk*wo);float pk=ln(abs(x)-hw+2.3,.05),tk=ln(fract(U.y/7.5)*7.5-3.7,.05)*step(hw-2.3,abs(x));b=mix(b,vec3(.82),max(pk,tk)*wo*.75*step(we,.7));}}}
@@ -59,7 +64,7 @@ void main(){
  else if(M==9){float g=step(fract(U.x/1.25),.52);if(g<.5||t1.r<.42)discard;b=vec3(.8)*(.45+.6*t1.r);}
  else if(M==10){float w=vn(W.xz*1.2+T*.5),w2=vn(W.xz*1.7-T*.4);vec2 g=abs(fract(W.xz*1.6)-.5);b=mix(vec3(.05,.42,.66),vec3(.45,.86,.95),smoothstep(.26,.5,w*w2+.1));b*=1.-.12*step(.45,max(g.x,g.y));n=normalize(vec3(w-.5,1.6,w2-.5));sp=2.;fz=.4;E=b*NG*.35;}
  else if(M==11){b*=.35+1.05*t1.r;b*=.8+.25*n.y;bk=1.2;}
- else if(M==12){fz=1.;b=vec3(.03,.04,.055);sp=2.;shn=140.;}
+ else if(M==12){fz=1.;b=vec3(.03,.04,.055);sp=2.;shn=140.;if(K>100.45){float g=K-100.;b=mix(b,vec3(.62,.68,.72),step(1.02-g*.22,vn(U*vec2(140.,9.)+LY*30.)));}}
  else if(M==13){vec4 t=texture(TX,U);b=t.rgb;E=t.rgb*NG*.75;}
  else if(M==14){b=C*vec3(.54,.56,.54)*(.3+.95*t1.r)*(.9+.2*step(.5,fract(U.x/3.2)));bk=.7;}
  else if(M==15){float r=abs(fract(U.x*.45)-.5);b=mix(vec3(.34,.2,.11)*(.5+.7*t1.r),C,smoothstep(.12,.24,r)*(.5+.5*gr));bk=1.;}
@@ -72,7 +77,8 @@ void main(){
  else if(M==22){b=mix(b,b*vec3(1.1,.86,.78),.25);sp=.12;shn=18.;}
  else if(M==23){b*=.72+.5*vn(U*vec2(30.,8.)+W.xz*3.);sp=.3;shn=24.;}
  else if(M==31){b=mix(b,vec3(.92),step(.5,fract(LY*8.5)));}
- else if(M==32){b*=.9;fz=.55;sp=1.7;shn=110.;}else if(M==30)sp=.8;
+ else if(M==32){b*=.9;fz=.55;sp=1.7;shn=110.;if(K>100.){float g=K-100.;float s1=smoothstep(.75-g*.4,.95-g*.3,vn(U*vec2(34.,3.1)+K)*.6+vn(W.xz*0.+vec2(U.x*90.,LY*22.))*.5);b=mix(b,vec3(.13,.12,.115),s1*min(1.,g*1.3));fz*=1.-g*.7;sp*=1.-g*.6;}}
+ else if(M==33){float a=vn(U*vec2(17.,0.)+vec2(0.,LY*6.)),c=vn(U*vec2(23.,0.)+vec2(9.,LY*8.));b=mix(b,b*vec3(.45,.5,.5),step(.55,a));b=mix(b,vec3(.33,.24,.13),step(.64,c));}else if(M==30)sp=.8;
  else if(M==24){b=vec3(.92,.93,.9);E=vec3(1.,.95,.8)*(.12+NG*1.2);sp=1.;fz=.3;}else if(M==25){float k=mod(FL,2.)>.5?1.:0.;b=vec3(.55,.02,.03);E=vec3(1.,.08,.05)*(k*1.3+NG*.6);sp=1.;}
  else if(M==26||M==27){float k=FL>1.5?step(.5,fract(T*2.6+(M==26?0.:.5))):0.;b=M==26?vec3(.06,.18,.9):vec3(.9,.05,.05);E=b*k*3.;sp=1.;}
  else if(M==28||M==29){float t=mod(T,22.);if(M==29)t=mod(t+11.,22.);float s=t<9.?2.:t<11.?1.:0.;b=vec3(.05);if(abs(U.x-s)<.3)E=s<.5?vec3(1.5,.1,.08):s<1.5?vec3(1.5,.8,.1):vec3(.1,1.4,.4);}
@@ -87,7 +93,7 @@ const VS2=`#version 300 es
 precision highp float;layout(location=0)in vec2 p;layout(location=4)in vec4 i0;layout(location=5)in vec4 i1;layout(location=6)in vec4 i2;uniform mat4 VP;uniform vec3 RX,RY;out vec2 U;out vec4 C;flat out float K;
 void main(){U=p;C=i2;K=i1.w;float a=i1.z,cs=cos(a),sn=sin(a);vec2 q=p*i1.xy;q=vec2(q.x*cs-q.y*sn,q.x*sn+q.y*cs);vec3 w=i0.xyz+(i0.w>.5?vec3(q.x,0,q.y):RX*q.x+RY*q.y);gl_Position=VP*vec4(w,1.);}`;
 const FS2=`#version 300 es
-precision highp float;in vec2 U;in vec4 C;flat in float K;out vec4 o;void main(){float r=length(U),a=0.;if(K<.5)a=smoothstep(1.,.15,r);else if(K<1.5)a=smoothstep(1.,.75,r)*(.75+.25*U.y);else if(K<2.5){float x=U.x*.5+.5;a=smoothstep(0.,.12,x)*(1.-x)*smoothstep(.12+x*.88,x*.35,abs(U.y));}else if(K<3.5)a=smoothstep(1.,.85,r)*smoothstep(.68,.82,r);else if(K<5.5)a=1.;else a=smoothstep(1.,.25,r);o=vec4(C.rgb*C.a*a,C.a*a*(K==1.||K>4.5?1.:0.));}`;
+precision highp float;in vec2 U;in vec4 C;flat in float K;out vec4 o;void main(){float r=length(U),a=0.;if(K<.5)a=smoothstep(1.,.15,r);else if(K<1.5)a=smoothstep(1.,.75,r)*(.75+.25*U.y);else if(K<2.5){float x=U.x*.5+.5;a=smoothstep(0.,.12,x)*(1.-x)*smoothstep(.12+x*.88,x*.35,abs(U.y));}else if(K<3.5)a=smoothstep(1.,.85,r)*smoothstep(.68,.82,r);else if(K<5.5)a=1.;else if(K<6.5)a=smoothstep(1.,.25,r);else{float g=atan(U.y,U.x);a=1.-smoothstep(.8,.86,r+.09*sin(g*3.+C.a*40.)+.05*sin(g*5.+C.a*70.));}o=vec4(C.rgb*C.a*a,C.a*a*(K==1.||K>4.5?1.:0.));}`;
 function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}}
 const PR=prog(VS,FS),PD=prog(VS,`#version 300 es
 precision highp float;precision mediump sampler2DArray;in vec2 U;flat in int M;uniform sampler2DArray TA;void main(){if(M==16&&textureLod(TA,vec3(U,9.),1.).g<.42)discard;if(M==17){float a=abs(U.y);if(fract(U.x*13.-a*2.1)>.72-a*.12||a>1.-.55*U.x*U.x)discard;}}`),PP=prog(VS2,FS2);
