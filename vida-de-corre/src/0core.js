@@ -1,0 +1,39 @@
+// ===== MATEMATICA E MOTOR WEBGL2 =====
+const {sin,cos,abs,min,max,floor,ceil,random,hypot,atan2,PI,sign,round,sqrt,exp}=Math,TAU=PI*2;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,rr=(a,b)=>a+random()*(b-a),pick=a=>a[floor(random()*a.length)],ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+const angd=(a,b)=>{let d=(b-a)%TAU;if(d>PI)d-=TAU;if(d<-PI)d+=TAU;return d};
+function hs(i,j,k=0){let h=Math.imul(i|0,374761393)^Math.imul(j|0,668265263)^Math.imul(k|0,1274126177);h=Math.imul(h^h>>>13,1103515245);h=Math.imul(h^h>>>16,2246822519);return((h^h>>>15)>>>0)/4294967296}
+function vn(x,z,k=0){const i=floor(x),j=floor(z);let u=x-i,v=z-j;u=u*u*(3-2*u);v=v*v*(3-2*v);return lerp(lerp(hs(i,j,k),hs(i+1,j,k),u),lerp(hs(i,j+1,k),hs(i+1,j+1,k),u),v)}
+function RNG(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const M4={mul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o},
+ persp(f,as,n,F){const t=1/Math.tan(f/2),o=new Float32Array(16);o[0]=t/as;o[5]=t;o[10]=(F+n)/(n-F);o[11]=-1;o[14]=2*F*n/(n-F);return o},
+ ortho(r,t,n,F){const o=new Float32Array(16);o[0]=1/r;o[5]=1/t;o[10]=-2/(F-n);o[14]=-(F+n)/(F-n);o[15]=1;return o},
+ look(e,c,u){let zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2],l=hypot(zx,zy,zz);zx/=l;zy/=l;zz/=l;let xx=u[1]*zz-u[2]*zy,xy=u[2]*zx-u[0]*zz,xz=u[0]*zy-u[1]*zx;l=hypot(xx,xy,xz);xx/=l;xy/=l;xz/=l;const yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;return new Float32Array([xx,yx,zx,0,xy,yy,zy,0,xz,yz,zz,0,-(xx*e[0]+xy*e[1]+xz*e[2]),-(yx*e[0]+yy*e[1]+yz*e[2]),-(zx*e[0]+zy*e[1]+zz*e[2]),1])}};
+// --- construtor de malhas: 28 bytes por vertice ---
+class MB{constructor(n=4096){this.b=new ArrayBuffer(n*28);this.f=new Float32Array(this.b);this.u=new Uint8Array(this.b);this.s=new Int8Array(this.b);this.n=0;this.cap=n;this.X=this.Z=0;this.c=1;this.q=0;this.y=0}
+ at(x,z,a=0,y=0){this.X=x;this.Z=z;this.c=cos(a);this.q=sin(a);this.a=a;this.y=y;return this}
+ w(x,z){return[this.X+x*this.c-z*this.q,this.Z+x*this.q+z*this.c]}
+ v(x,y,z,nx,ny,nz,c,m,u=0,v=0,k=0){if(this.n>=this.cap){this.cap*=2;const b=new ArrayBuffer(this.cap*28);new Uint8Array(b).set(this.u);this.b=b;this.f=new Float32Array(b);this.u=new Uint8Array(b);this.s=new Int8Array(b)}
+  const i=this.n*7,j=this.n*28,C=this.c,S=this.q;this.f[i]=this.X+x*C-z*S;this.f[i+1]=y+this.y;this.f[i+2]=this.Z+x*S+z*C;this.s[j+12]=(nx*C-nz*S)*127;this.s[j+13]=ny*127;this.s[j+14]=(nx*S+nz*C)*127;this.s[j+15]=k;this.u[j+16]=c>>16;this.u[j+17]=c>>8&255;this.u[j+18]=c&255;this.u[j+19]=m;this.f[i+5]=u;this.f[i+6]=v;this.n++}
+ q4(a,b,c,d,col,m,uv,k=0,n){if(!n){const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-a[0],vy=d[1]-a[1],vz=d[2]-a[2];let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;const l=hypot(x,y,z)||1;n=[x/l,y/l,z/l]}uv=uv||[0,0,1,0,1,1,0,1];const P=[a,b,c,d];for(const i of[0,1,2,0,2,3])this.v(P[i][0],P[i][1],P[i][2],n[0],n[1],n[2],col,m,uv[i*2],uv[i*2+1],k)}
+ // caixa: centro x,z, base y, meias medidas
+ box(x,y,z,hx,h,hz,c,m=0,ct=c,mt=m,k=0,bot=0){const a=x-hx,b=x+hx,e=z-hz,f=z+hz,t=y+h,W=hx*2,D=hz*2;
+  this.q4([a,y,f],[b,y,f],[b,t,f],[a,t,f],c,m,[0,0,W,0,W,h,0,h],k,[0,0,1]);this.q4([b,y,e],[a,y,e],[a,t,e],[b,t,e],c,m,[0,0,W,0,W,h,0,h],k,[0,0,-1]);
+  this.q4([b,y,f],[b,y,e],[b,t,e],[b,t,f],c,m,[0,0,D,0,D,h,0,h],k,[1,0,0]);this.q4([a,y,e],[a,y,f],[a,t,f],[a,t,e],c,m,[0,0,D,0,D,h,0,h],k,[-1,0,0]);
+  this.q4([a,t,f],[b,t,f],[b,t,e],[a,t,e],ct,mt,[0,0,W,0,W,D,0,D],k,[0,1,0]);if(bot)this.q4([a,y,e],[b,y,e],[b,y,f],[a,y,f],c,m,null,k,[0,-1,0])}
+ // tronco de piramide
+ fr(x0,x1,y0,z0,X0,X1,y1,z1,c,m,ct,mt,k=0){const A=[x0,y0,z0],B=[x1,y0,z0],C=[x1,y0,-z0],D=[x0,y0,-z0],a=[X0,y1,z1],b=[X1,y1,z1],d=[X1,y1,-z1],e=[X0,y1,-z1];this.q4(A,B,b,a,c,m,null,k);this.q4(B,C,d,b,c,m,null,k);this.q4(C,D,e,d,c,m,null,k);this.q4(D,A,a,e,c,m,null,k);this.q4(a,b,d,e,ct,mt,null,k,[0,1,0])}
+ cyl(x,y,z,r,h,c,m=0,s=8,r2=r,k=0,ct=c,mt=m){for(let i=0;i<s;i++){const a=i/s*TAU,b=(i+1)/s*TAU,ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b);for(const[X,Y,Z,nx,nz]of[[ca*r,0,sa*r,ca,sa],[ca*r2,h,sa*r2,ca,sa],[cb*r2,h,sb*r2,cb,sb],[ca*r,0,sa*r,ca,sa],[cb*r2,h,sb*r2,cb,sb],[cb*r,0,sb*r,cb,sb]])this.v(x+X,y+Y,z+Z,nx,.1,nz,c,m,i*r,Y,k);if(r2>.02){this.v(x,y+h,z,0,1,0,ct,mt,0,0,k);this.v(x+cb*r2,y+h,z+sb*r2,0,1,0,ct,mt,0,0,k);this.v(x+ca*r2,y+h,z+sa*r2,0,1,0,ct,mt,0,0,k)}}}
+ wheel(x,y,z,r,w){for(let i=0;i<10;i++){const a=i/10*TAU,b=(i+1)/10*TAU;this.q4([x+cos(a)*r,y+sin(a)*r,z-w],[x+cos(a)*r,y+sin(a)*r,z+w],[x+cos(b)*r,y+sin(b)*r,z+w],[x+cos(b)*r,y+sin(b)*r,z-w],0x18181c,0,null,0,[cos(a),sin(a),0]);for(const s of[-1,1]){this.v(x,y,z+w*s,0,0,s,0xb8bcc4,0);this.v(x+cos(a)*r,y+sin(a)*r,z+w*s,0,0,s,0x222226,0);this.v(x+cos(b)*r,y+sin(b)*r,z+w*s,0,0,s,0x222226,0)}}}
+ ball(x,y,z,r,c,m=11,ry=r,wb=0,sd=0,k=0){const t=ICO;for(let i=0;i<t.length;i+=3)for(let j=0;j<3;j++){const p=t[i+j],q=wb?1+(hs(round(p[0]*9),round(p[1]*9+p[2]*31),sd)-.5)*wb:1;this.v(x+p[0]*r*q,y+p[1]*ry*q,z+p[2]*r*q,p[0],p[1],p[2],c,m,0,0,k)}}
+ fin(){return this.u.slice(0,this.n*28)}}
+const ICO=(()=>{const t=(1+sqrt(5))/2,v=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]],f=[0,11,5,0,5,1,0,1,7,0,7,10,0,10,11,1,5,9,5,11,4,11,10,2,10,7,6,7,1,8,3,9,4,3,4,2,3,2,6,3,6,8,3,8,9,4,9,5,2,4,11,6,2,10,8,6,7,9,8,1],o=[],N=p=>{const l=hypot(...p);return p.map(a=>a/l)},md=(a,b)=>N([a[0]+b[0],a[1]+b[1],a[2]+b[2]]);for(let i=0;i<f.length;i+=3){const a=N(v[f[i]]),b=N(v[f[i+1]]),c=N(v[f[i+2]]),d=md(a,b),e=md(b,c),g=md(c,a);o.push(a,d,g,d,b,e,g,e,c,d,e,g)}return o})();
+
+// tubo de aneis suaves: [x,y,z,rx,rz]
+MB.prototype.tube=function(R,c,m=0,k=0,s=9,cap=1){for(let q=0;q<R.length-1;q++){const A=R[q],D=R[q+1];for(let i=0;i<s;i++){const P=[];for(const[r,o]of[[A,i],[A,i+1],[D,i+1],[D,i]]){const a=o/s*TAU,ca=cos(a),sa=sin(a),sl=(A[3]-D[3])/(abs(D[1]-A[1])+.02)*sign(D[1]-A[1]);P.push([r[0]+ca*r[3],r[1],r[2]+sa*(r[4]??r[3]),ca,clamp(sl,-1.5,1.5),sa,o/s,r[1]])}for(const o of[0,1,2,0,2,3]){const p=P[o],l=hypot(p[3],p[4],p[5]);this.v(p[0],p[1],p[2],p[3]/l,p[4]/l,p[5]/l,c,m,p[6],p[7],k)}}}
+ if(cap)for(const[r,y]of[[R[0],R[0][1]<R[R.length-1][1]?-1:1],[R[R.length-1],R[0][1]<R[R.length-1][1]?1:-1]])for(let i=0;i<s;i++){const a=i/s*TAU,b=(i+1)/s*TAU;this.v(r[0],r[1],r[2],0,y,0,c,m,0,r[1],k);this.v(r[0]+cos(a)*r[3],r[1],r[2]+sin(a)*(r[4]??r[3]),0,y,0,c,m,0,r[1],k);this.v(r[0]+cos(b)*r[3],r[1],r[2]+sin(b)*(r[4]??r[3]),0,y,0,c,m,0,r[1],k)}};
+// copa: cartoes de folhas sobre uma esfera
+MB.prototype.leaf=function(x,y,z,r,ry,n,c,R,sz=.8){for(let i=0;i<n;i++){const v=1-(i+.5)/n*1.55,h=sqrt(max(0,1-v*v)),a=i*2.39996+R()*.5,nx=cos(a)*h,ny=v,nz=sin(a)*h,X=x+nx*r*.86,Y=y+ny*ry*.86,Z=z+nz*r*.86,w=r*sz*(.75+R()*.5),t=R()*TAU;let ux=-nz,uz=nx,l=hypot(ux,uz);if(l<.1){ux=1;uz=0;l=1}ux/=l;uz/=l;const bx=ny*uz,by=nz*ux-nx*uz,bz=-ny*ux,ct=cos(t)*w,st=sin(t)*w,px=ux*ct+bx*st,py=by*st,pz=uz*ct+bz*st,qx=-ux*st+bx*ct,qy=by*ct,qz=-uz*st+bz*ct,f=.82+R()*.36,cc=(min(255,(c>>16)*f)|0)<<16|(min(255,(c>>8&255)*f)|0)<<8|(min(255,(c&255)*f)|0),N=[nx,ny*.8+.35,nz];
+ this.q4([X-px-qx,Y-py-qy,Z-pz-qz],[X+px-qx,Y+py-qy,Z+pz-qz],[X+px+qx,Y+py+qy,Z+pz+qz],[X-px+qx,Y-py+qy,Z-pz+qz],cc,16,null,0,N.map(e=>e/hypot(...N)))}};
+const SG=['PADARIA PÃO QUENTE','FARMÁCIA ALÍVIO','AÇAÍ DO ZECA','MERCADINHO BOM DIA','OFICINA DO JUBA','BAR DA ESQUINA','LANCHONETE XIS','COZINHA DA CIDA','HOSPITAL','DELEGACIA','CAÇA E PESCA','DESMANCHE','SALÃO DA NEIDE','PET FOCINHO','RÁDIO CAJU FM','ESCOLA MUNICIPAL','PASTEL DO JAPA','LOTÉRICA SORTE','MODAS LURDINHA','BANCO CAJUÍ','HOTEL MARÉ','SORVETE GELADINHO','ACADEMIA MUQUE','PORTO CAJUÍ','IGREJA MATRIZ','MATERIAL DE CONSTRUÇÃO','CASA À VENDA','MINHA CASA','TÁXI','POLÍCIA','RESGATE','ESPETINHO'];
+const sgUV=i=>{const x=i%2*.5,y=(i>>1)/16;return[x,y+1/16,x+.5,y+1/16,x+.5,y,x,y]};

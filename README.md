@@ -1,0 +1,45 @@
+# Vida de Corre e Capi Fúria
+
+Dois jogos para celular na horizontal, que também funcionam no computador. São feitos em HTML e JavaScript, sem bibliotecas externas.
+
+| Jogo | O que é | Pasta |
+|---|---|---|
+| Vida de Corre | Mundo aberto 3D visto de cima, em uma ilha de 8 x 8 km | `vida-de-corre/` |
+| Capi Fúria | Run and gun em pixel art, com 5 fases e 5 chefes | `capi-furia/` |
+
+## Jogar
+
+Abra o `index.html` da pasta do jogo no navegador. O Vida de Corre precisa de WebGL2.
+
+Para jogar por um link, ative o GitHub Pages em **Settings > Pages**, com a branch `main` e a pasta `/ (root)`.
+
+## Alterar o código
+
+O código fica em `src/`. O `index.html` de cada jogo é gerado, então edite os arquivos de `src/` e rode:
+
+```bash
+bash vida-de-corre/build.sh
+bash capi-furia/build.sh
+```
+
+### Vida de Corre
+
+- `0core.js`: matemática e construtor de malhas
+- `1gl.js`: gráficos, sombras e texturas
+- `2city.js`: mapa, ruas e prédios
+- `2load.js`: carregamento dos quarteirões
+- `3life.js`: carros, pedestres, trânsito e polícia
+- `4game.js`: jogador, missões e lojas
+- `5ui.js`: tela, mapa e controles
+
+### Capi Fúria
+
+- `1core.js`: tela, fonte e som
+- `2sprites.js`: desenhos dos personagens
+- `3world.js`: cenários e fases
+- `4game.js`: jogabilidade, inimigos e chefes
+- `5ui.js`: telas e controles
+
+## Progresso salvo
+
+O progresso fica no navegador de cada aparelho.
