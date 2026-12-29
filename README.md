@@ -42,6 +42,11 @@ bash capi-furia/build.sh
 - `4pista.js`: motos, direção, suspensão, buracos, lombadas e capotamento
 - `4morte.js`: quedas, pessoas em volta do ferido, micha e mira
 - `4cel.js`: celular com aplicativos, ZAP, banco, câmera e códigos
+- `4procura.js`: áreas do procurado, descrição do suspeito, alarme e animação da micha
+- `4gente.js`: jeito de andar, personalidade, tombo, memória, fama, ultrapassagem, pipa, praça e muamba
+- `4novo.js`: helicóptero, paraquedas, hospital, Nanda, conquistas, habilidades e empregos novos
+- `4cidade.js`: gerente de eventos do mapa, horários, dias da semana, clima, painel e calor de explosão
+- `4morador.js`: 48 moradores com casa, trabalho, rotina, família e confiança salva
 - `5ui.js`: tela, mapa e controles
 
 ### Capi Fúria
