@@ -57,6 +57,7 @@ bash capi-furia/build.sh
 - `4rotina.js`: cenas do dia a dia, cada uma na sua hora
 - `4estrada.js`: rodovias com curva, carretas, trator, gente da roça, freada e corpo no capô
 - `4agua.js`: piscina, lagoa e mar em que dá para entrar, nadar e sair
+- `1edt.js` e `4mapa.js`: editor de mapa (galeria, mover, girar, copiar, apagar, trocar quarteirão e ruas); as mudanças ficam em `brazukasmapa` no navegador. Os objetos originais são achados pela posição, então mudar a ordem do sorteio em `2city.js` solta as edições
 - `4lazer.js`: passeios e missões novas dos moradores
 - `4servico.js`: serviços públicos, reformas, paciência dos NPCs e gatos
 - `4casa.js`: casas para comprar, interiores por padrão, geladeira e móveis
