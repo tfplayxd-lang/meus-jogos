@@ -63,6 +63,15 @@ bash capi-furia/build.sh
 - `4regiao.js`: condomínio fechado (portaria, cancela, guardas), toboágua, jacarés, noite fria com neblina, Natal (1/12 a 6/1), moradores de rua, cenas de favela, motos e carros de luxo no trânsito
 - `4rotas.js`: rotinas longas (moradores, ambulância até o hospital, preso até a delegacia e o presídio, motoristas, entregadores)
 - `4poste.js`: postes que caem com a fiação e as equipes que consertam
+- `4chama.js`: ligações 190, 192 e 193 e o carro de aplicativo que vem dirigindo
+- `4bici.js`: bicicleta de verdade
+- `4bola.js`: futebol com bola, goleiro e trave (campo, presídio e praia)
+- `4ocorre.js`: incêndios, raios, reportagem ao vivo, isolamento e perícia
+- `4ceu.js`: asa-delta, paraquedas, avião com faixa e balão
+- `4forte.js`: carro-forte e comboio do Exército
+- `4estoque.js`: estoque das lojas e cofre de girar
+- `4arsenal.js`: guardar armas em casa e no porta-malas, registro e apreensão
+- `4zoo.js`: zoológico e área industrial
 - `3dados.js` e `3corpo.js`: corpo realista das pessoas (malha com ossos, roupas em peças, pele e animações de captura de movimento). `3dados.js` é gerado; corpo base MakeHuman (CC0) e movimentos do CMU mocap (uso livre)
 - `4casa.js`: casas para comprar, interiores por padrão, geladeira e móveis
 - `4vida.js`: táxi, ambulância e as três vidas (honesta, crime e polícia)
