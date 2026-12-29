@@ -49,6 +49,12 @@ bash capi-furia/build.sh
 - `4morador.js`: 48 moradores com casa, trabalho, rotina, família e confiança salva
 - `4sinal.js`: seta e rota de GPS, farol do helicóptero
 - `4cadeia.js`: atividades, brigas e rebelião no presídio
+- `4ensina.js`: aulas para os NPCs (mostrar como faz, certo ou errado, regras e prova)
+- `4guardas.js`: guardas que separam brigas e aumentam a pena
+- `4luta.js`: rolamento, esquiva, trava de mira, indicador por arma e peças do carro que caem
+- `4motogangue.js`: gangues de moto, pontos de encontro, rachas e comboio da quadrilha
+- `4loja.js`: lojas com interior, vendedores, clientes, assalto, concessionária e garagem
+- `4rotina.js`: cenas do dia a dia, cada uma na sua hora
 - `4lazer.js`: passeios e missões novas dos moradores
 - `4servico.js`: serviços públicos, reformas, paciência dos NPCs e gatos
 - `4casa.js`: casas para comprar, interiores por padrão, geladeira e móveis
