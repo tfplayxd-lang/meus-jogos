@@ -4,7 +4,7 @@ Dois jogos para celular na horizontal, que também funcionam no computador. São
 
 | Jogo | O que é | Pasta |
 |---|---|---|
-| Brazukas (antes Vida de Corre) | Mundo aberto 3D visto de cima, em uma ilha de 8 x 8 km | `vida-de-corre/` |
+| Brazukas (antes Vida de Corre) | Mundo aberto 3D visto de cima, com cinco ilhas ligadas por pontes | `vida-de-corre/` |
 | Capi Fúria | Run and gun em pixel art, com 5 fases e 5 chefes | `capi-furia/` |
 
 ## Jogar
@@ -33,6 +33,7 @@ bash capi-furia/build.sh
 - `4game.js`: jogador, missões e lojas
 - `4rua.js`: balística, reação das pessoas, busca da polícia, trânsito, lugares cheios, motos, facções e presídio
 - `4ilha.js`: trem, poeira, barro, chuva no chão, travessia de pedestres e eventos
+- `4guerra.js`: tanque, explosões, portas, assalto, lojas novas e base militar
 - `5ui.js`: tela, mapa e controles
 
 ### Capi Fúria
