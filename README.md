@@ -60,6 +60,7 @@ bash capi-furia/build.sh
 - `1edt.js` e `4mapa.js`: editor de mapa (galeria, mover, girar, copiar, apagar, trocar quarteirão e ruas); as mudanças ficam em `brazukasmapa` no navegador. Os objetos originais são achados pela posição, então mudar a ordem do sorteio em `2city.js` solta as edições
 - `4lazer.js`: passeios e missões novas dos moradores
 - `4servico.js`: serviços públicos, reformas, paciência dos NPCs e gatos
+- `4regiao.js`: condomínio fechado (portaria, cancela, guardas), toboágua, jacarés, noite fria com neblina, Natal (1/12 a 6/1), moradores de rua, cenas de favela, motos e carros de luxo no trânsito
 - `4casa.js`: casas para comprar, interiores por padrão, geladeira e móveis
 - `4vida.js`: táxi, ambulância e as três vidas (honesta, crime e polícia)
 - `4policia.js`: ligar para o 190, blitz com revista e geral na rua
