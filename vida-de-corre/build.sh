@@ -50,4 +50,4 @@ button{font:800 13px "Trebuchet MS","Segoe UI",sans-serif;color:#fff;border:0;to
 <div id="load">Construindo a cidade…</div></div>
 <script id="core">
 X
-cat 0core.js 2city.js; echo '</script>'; echo '<script>'; echo "(()=>{'use strict';"; cat 1gl.js 2load.js 3life.js 3viva.js 4game.js 4rua.js 5ui.js; echo '})();'; echo '</script></body></html>'; } > ../index.html
+cat 0core.js 2city.js; echo '</script>'; echo '<script>'; echo "(()=>{'use strict';"; cat 1gl.js 2load.js 3life.js 3viva.js 4game.js 4rua.js 4ilha.js 5ui.js; echo '})();'; echo '</script></body></html>'; } > ../index.html

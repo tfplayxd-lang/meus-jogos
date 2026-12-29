@@ -32,6 +32,7 @@ bash capi-furia/build.sh
 - `3viva.js`: gangues, socorro, incêndios, crimes e lazer
 - `4game.js`: jogador, missões e lojas
 - `4rua.js`: balística, reação das pessoas, busca da polícia, trânsito, lugares cheios, motos, facções e presídio
+- `4ilha.js`: trem, poeira, barro, chuva no chão, travessia de pedestres e eventos
 - `5ui.js`: tela, mapa e controles
 
 ### Capi Fúria
