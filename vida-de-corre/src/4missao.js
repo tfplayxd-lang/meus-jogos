@@ -39,7 +39,7 @@ let PRL=null;const parL=p=>p.L??=spot(p.x,p.z,0,90),parF=()=>PAR.filter(p=>!(SV.
 function paralelas(){if(tick%20)return;if(PRL&&(PRL.n.del||PRL.n.st!='par'||hypot(PRL.n.x-P.x,PRL.n.z-P.z)>150)){PRL.n.keep=0;if(PRL.n.st=='par')PRL.n.del=1;PRL=null}if(PRL||M||PRI||IN||stars)return;for(const p of parF()){const L=parL(p),d=hypot(L[3]-P.x,L[4]-P.z);if(d<VIS()+30&&d>(boot?0:4)){const n=mkPed(L[3],L[4],p.m);Object.assign(n,{st:'par',keep:1,hp:200,a:(L[2]||0)-PI/2});if(p.c)n.c1=n.c2=p.c;PRL={p,n};return}}}
 XS.par=(p,dt)=>{p.v=0;p.ps=hypot(P.x-p.x,P.z-p.z)<14?5:13;if(p.ps==5)p.a+=angd(p.a,atan2(P.z-p.z,P.x-p.x))*min(1,dt*5)};
 function falaPar(){const{p,n}=PRL;PRL=null;n.st='parado';n.t=30;n.ps=13;n.keep=0;P.a=atan2(n.z-P.z,n.x-P.x);dialog([p.f],()=>startM({title:p.t,pay:p.pay,steps:p.s(),win(){SV.par=SV.par||[];if(!SV.par.includes(p.id))SV.par.push(p.id);if(SV.par.length==PAR.length)later(4,()=>pay(15000,'Todas as missões paralelas! O povo te adora.'))}}))}
-function perto(){{const p=polP();if(p)return p}if(P.car||IN||PRI||P.down||EVJ)return null;if(PRL&&!M&&hypot(PRL.n.x-P.x,PRL.n.z-P.z)<4)return{b:'FALAR',f:falaPar};return M?null:favor()||lanchinho()||novoP()||perM()}
+function perto(){{const p=vidaP()||polP();if(p)return p}if(P.tx)return null;if(P.car||IN||PRI||P.down||EVJ)return null;if(PRL&&!M&&hypot(PRL.n.x-P.x,PRL.n.z-P.z)<4)return{b:'FALAR',f:falaPar};return M?null:favor()||lanchinho()||novoP()||perM()}
 // ----- empregos -----
 const pago=(k,b,g)=>b+(SV.jobs[k]||0)*g,sobeN=k=>()=>{SV.jobs[k]=(SV.jobs[k]||0)+1};
 function plantao(p,k,f,o={}){const s=[p.rx,p.rz,p.a];for(const c of CARS)if(c!=P.car&&hypot(c.x-s[0],c.z-s[1])<6&&!c.keep)c.del=1;CARS=CARS.filter(c=>!c.del);if(P.car)leave(1);const c=mkCar(k,s[0],s[1],s[2],{own:1,...o});enter(c);f(c)}
