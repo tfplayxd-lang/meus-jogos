@@ -39,6 +39,9 @@ bash capi-furia/build.sh
 - `4treino.js`: tela de treino, editor de pistas e uso do cérebro na cidade
 - `4vivo.js`: acontecimentos, conversas, incêndio em prédio, barcos, cachorros, motoclube e Banco Central
 - `4missao.js`: capítulo 2, missões paralelas, empregos e oficina
+- `4pista.js`: motos, direção, suspensão, buracos, lombadas e capotamento
+- `4morte.js`: quedas, pessoas em volta do ferido, micha e mira
+- `4cel.js`: celular com aplicativos, ZAP, banco, câmera e códigos
 - `5ui.js`: tela, mapa e controles
 
 ### Capi Fúria
