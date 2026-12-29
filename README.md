@@ -47,6 +47,10 @@ bash capi-furia/build.sh
 - `4novo.js`: helicóptero, paraquedas, hospital, Nanda, conquistas, habilidades e empregos novos
 - `4cidade.js`: gerente de eventos do mapa, horários, dias da semana, clima, painel e calor de explosão
 - `4morador.js`: 48 moradores com casa, trabalho, rotina, família e confiança salva
+- `4sinal.js`: seta e rota de GPS, farol do helicóptero
+- `4cadeia.js`: atividades, brigas e rebelião no presídio
+- `4lazer.js`: passeios e missões novas dos moradores
+- `4servico.js`: serviços públicos, reformas, paciência dos NPCs e gatos
 - `4casa.js`: casas para comprar, interiores por padrão, geladeira e móveis
 - `4vida.js`: táxi, ambulância e as três vidas (honesta, crime e polícia)
 - `4policia.js`: ligar para o 190, blitz com revista e geral na rua
