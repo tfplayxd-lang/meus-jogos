@@ -61,6 +61,7 @@ bash capi-furia/build.sh
 - `4lazer.js`: passeios e missões novas dos moradores
 - `4servico.js`: serviços públicos, reformas, paciência dos NPCs e gatos
 - `4regiao.js`: condomínio fechado (portaria, cancela, guardas), toboágua, jacarés, noite fria com neblina, Natal (1/12 a 6/1), moradores de rua, cenas de favela, motos e carros de luxo no trânsito
+- `3dados.js` e `3corpo.js`: corpo realista das pessoas (malha com ossos, roupas em peças, pele e animações de captura de movimento). `3dados.js` é gerado; corpo base MakeHuman (CC0) e movimentos do CMU mocap (uso livre)
 - `4casa.js`: casas para comprar, interiores por padrão, geladeira e móveis
 - `4vida.js`: táxi, ambulância e as três vidas (honesta, crime e polícia)
 - `4policia.js`: ligar para o 190, blitz com revista e geral na rua
