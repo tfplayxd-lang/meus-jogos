@@ -55,6 +55,8 @@ bash capi-furia/build.sh
 - `4motogangue.js`: gangues de moto, pontos de encontro, rachas e comboio da quadrilha
 - `4loja.js`: lojas com interior, vendedores, clientes, assalto, concessionária e garagem
 - `4rotina.js`: cenas do dia a dia, cada uma na sua hora
+- `4estrada.js`: rodovias com curva, carretas, trator, gente da roça, freada e corpo no capô
+- `4agua.js`: piscina, lagoa e mar em que dá para entrar, nadar e sair
 - `4lazer.js`: passeios e missões novas dos moradores
 - `4servico.js`: serviços públicos, reformas, paciência dos NPCs e gatos
 - `4casa.js`: casas para comprar, interiores por padrão, geladeira e móveis
