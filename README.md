@@ -47,6 +47,7 @@ bash capi-furia/build.sh
 - `4novo.js`: helicóptero, paraquedas, hospital, Nanda, conquistas, habilidades e empregos novos
 - `4cidade.js`: gerente de eventos do mapa, horários, dias da semana, clima, painel e calor de explosão
 - `4morador.js`: 48 moradores com casa, trabalho, rotina, família e confiança salva
+- `4policia.js`: ligar para o 190, blitz com revista e geral na rua
 - `5ui.js`: tela, mapa e controles
 
 ### Capi Fúria
