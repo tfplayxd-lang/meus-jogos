@@ -34,6 +34,11 @@ bash capi-furia/build.sh
 - `4rua.js`: balística, reação das pessoas, busca da polícia, trânsito, lugares cheios, motos, facções e presídio
 - `4ilha.js`: trem, poeira, barro, chuva no chão, travessia de pedestres e eventos
 - `4guerra.js`: tanque, explosões, portas, assalto, lojas novas e base militar
+- `4soco.js`: luta corpo a corpo, com golpes, guarda e combos
+- `4ia.js`: rede neural e pistas de treino dos NPCs
+- `4treino.js`: tela de treino, editor de pistas e uso do cérebro na cidade
+- `4vivo.js`: acontecimentos, conversas, incêndio em prédio, barcos, cachorros, motoclube e Banco Central
+- `4missao.js`: capítulo 2, missões paralelas, empregos e oficina
 - `5ui.js`: tela, mapa e controles
 
 ### Capi Fúria
