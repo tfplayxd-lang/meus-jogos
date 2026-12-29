@@ -1,15 +1,15 @@
-# Vida de Corre e Capi Fúria
+# Brazukas e Capi Fúria
 
 Dois jogos para celular na horizontal, que também funcionam no computador. São feitos em HTML e JavaScript, sem bibliotecas externas.
 
 | Jogo | O que é | Pasta |
 |---|---|---|
-| Vida de Corre | Mundo aberto 3D visto de cima, em uma ilha de 8 x 8 km | `vida-de-corre/` |
+| Brazukas (antes Vida de Corre) | Mundo aberto 3D visto de cima, em uma ilha de 8 x 8 km | `vida-de-corre/` |
 | Capi Fúria | Run and gun em pixel art, com 5 fases e 5 chefes | `capi-furia/` |
 
 ## Jogar
 
-Abra o `index.html` da pasta do jogo no navegador. O Vida de Corre precisa de WebGL2.
+Abra o `index.html` da pasta do jogo no navegador. O Brazukas precisa de WebGL2.
 
 Para jogar por um link, ative o GitHub Pages em **Settings > Pages**, com a branch `main` e a pasta `/ (root)`.
 
@@ -22,7 +22,7 @@ bash vida-de-corre/build.sh
 bash capi-furia/build.sh
 ```
 
-### Vida de Corre
+### Brazukas
 
 - `0core.js`: matemática e construtor de malhas
 - `1gl.js`: gráficos, sombras e texturas
@@ -31,6 +31,7 @@ bash capi-furia/build.sh
 - `3life.js`: carros, pedestres, trânsito e polícia
 - `3viva.js`: gangues, socorro, incêndios, crimes e lazer
 - `4game.js`: jogador, missões e lojas
+- `4rua.js`: balística, reação das pessoas, busca da polícia, trânsito, lugares cheios, motos, facções e presídio
 - `5ui.js`: tela, mapa e controles
 
 ### Capi Fúria
