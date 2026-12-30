@@ -1,7 +1,7 @@
 // ===== TANQUE: canhao que o jogador controla e explosao grande =====
 const BAL=[];const CRAT=[];const VIS=()=>cam.h*.54+15+(P.car?hypot(P.car.vx,P.car.vz)*.7:0);
 function boomT(x,z,src){sfx('canhao',x,z);const tq=CARS.filter(c=>c.k=='blin').map(c=>[c,c.hp]);boom(x,z);for(const[c,h]of tq)c.hp=h;CRAT.push([x,z,rr(0,6)]);if(CRAT.length>24)CRAT.shift();shake=max(shake,1.5*clamp(1.2-hypot(x-P.x,z-P.z)/70,0,1));
- for(let i=0;i<26;i++){const a=rr(0,TAU),v=rr(4,13);ptc(x,.6,z,cos(a)*v,rr(4,13),sin(a)*v,rr(.5,1.1),rr(.5,1.3),1.2,pick([0xffd060,0xff8a2a,0xff4a1a,0xfff0b0]),0,1);ptc(x+cos(a)*2,.4,z+sin(a)*2,cos(a)*v*.7,rr(1,4),sin(a)*v*.7,rr(1.4,2.6),rr(1,2),2,pick([0x2a2422,0x5a4a3a,0x8a6a4a]),1,.75)}ptc(x,1.2,z,0,0,0,.22,14,10,0xfff4d0,0,1);
+ 
  for(const c of CARS){const d=hypot(c.x-x,c.z-z)-c.t.L*.4;if(d<8.5&&c!==src){if(src===P.car||src===P)c.lh=T;c.hp-=(c.k=='blin'?(c==P.car?13:34):115)*(1-max(0,d)/11);c.hv=max(c.hv||0,c.t.m>6?1:rr(3,6));c.wz=rr(-3,3);const e=hypot(c.x-x,c.z-z)||1;c.vx+=(c.x-x)/e*9/sqrt(c.t.m);c.vz+=(c.z-z)/e*9/sqrt(c.t.m);c.ls=3}}
  byP=src===P.car&&P.car?1:0;for(const p of PEDS)if(!p.inn&&p.st!='down'&&hypot(p.x-x,p.z-z)<9){const a=atan2(p.z-z,p.x-x);knock(p,cos(a)*12,sin(a)*12,95);p.voa=rr(4,7);p.yy=.4;if(byP)p.pk=1}byP=0;
  if(!P.car&&!IN&&!P.down&&hypot(P.x-x,P.z-z)<8){const a=atan2(P.z-z,P.x-x);P.qd=P.qd||{t:1.4,vx:cos(a)*9,vz:sin(a)*9,h:5,y:.4}}addFire(x,z,1.1);scare(x,z,90,1,src)}

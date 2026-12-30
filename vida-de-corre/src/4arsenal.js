@@ -2,7 +2,7 @@
 const temA=s=>!!(s&&s.h&&s.h.some(v=>v)),carroG=c=>c&&c.gid9&&(SV.gar||[]).find(q=>q.id===c.gid9)||null;
 function listaA(){const L=[];for(let n=1;n<6;n++)if(SV.has[n])L.push(n);return L}
 function guardaA(s,n){s.h=s.h||[0,0,0,0,0,0];s.a=s.a||[0,0,0,0,0];s.h[n]=1;s.a[n-1]=(s.a[n-1]||0)+(SV.am[n-1]||0);SV.am[n-1]=0;SV.has[n]=0;if(P.w==n)P.w=0;P.mag=[]}
-function pegaA(s,n){s.h[n]=0;SV.has[n]=1;SV.am[n-1]=(SV.am[n-1]||0)+(s.a[n-1]||0);s.a[n-1]=0;P.w=n;P.mag=[]}
+function pegaA(s,n){s.h[n]=0;SV.has[n]=1;SV.am[n-1]=(SV.am[n-1]||0)+(s.a[n-1]||0);s.a[n-1]=0;P.w=0;P.mag=[]}
 function menuA(tt,s,sv){const O=[],re=f=>()=>{f();sv&&sv();save();sfx('tranca');later(.05,()=>menuA(tt,s,sv))},L=listaA(),b=v=>v>0?' ('+v+' balas)':'';if(L.length>1)O.push(['Guardar tudo',re(()=>{for(const n of L)guardaA(s,n)})]);for(const n of L)O.push(['Guardar: '+WN[n]+(n==4?'':b(SV.am[n-1])),re(()=>guardaA(s,n))]);if(s.h)for(let n=1;n<6;n++)if(s.h[n])O.push(['Pegar: '+WN[n]+(n==4?'':b(s.a[n-1])),re(()=>pegaA(s,n))]);if(!O.length)O.push(['Você não tem arma nenhuma aqui',OK_,1]);menu(tt,O)}
 function armarioC(){const h=SV.casas[hkey(IN.o)];h.arm=h.arm||{};menuA('Armário de armas da casa',h.arm)}
 const semPM={moto:1,blin:1};

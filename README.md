@@ -80,6 +80,10 @@ bash capi-furia/build.sh
 - `4molha.js`: chuva em perspectiva, respingos, água levantada pelos pneus e lixo levado pelo vento
 - `4lixo.js`: sacos, caixas e lixeiras com física; o saco estoura e espalha lixo pequeno
 - `4trafego.js`: motoristas que desviam dando seta, reação à batida, briga de trânsito e obra na pista
+- `4multa.js`: apressados na contramão, viatura atrás, multa ou fuga, e o jogador atropelado tratado como vítima
+- `4lei.js`: polícia conforme a gravidade, abordagem por infração de trânsito, motos da ronda e reação à arma na mão
+- `4fogo.js`: labaredas, explosão, fumaça, e pessoas e motoristas que fogem do fogo
+- `4pede.js`: pedido de comida pelo Rango Já, com entregador que vem até você
 - `4quintal.js`: vida nas casas (churrasco, varal, tanque, varrer, lavar o carro, gente entrando e saindo) e moradores das barracas
 - `4abre.js`: tela de entrada com a cidade vista de cima em várias cenas
 - `4som.js`: todos os sons do jogo, criados por síntese (armas, sirenes, motores, chuva, passos, ambiente, instrumentos do rádio), com distância, lado e eco

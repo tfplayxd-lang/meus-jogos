@@ -36,8 +36,8 @@ XS.guarda=(p,dt)=>{const c=p.van;let b=null,bd=50;for(const q of PEDS)if((q.crim
 XS.preso=(p,dt)=>{p.v=0;p.ps=12;if(p.t<0)p.del=1};
 // ---- fogo ----
 function addFire(x,z,s,car){if(FR.length>18)return;FR.push({x,z,s,m:s,t:0,car})}
-function fires(dt){for(let i=FR.length;i--;){const f=FR[i];f.t+=dt;if(f.car&&!f.car.del){f.x=f.car.x;f.z=f.car.z}const s=f.s;if(tick%(s>1?2:3)==0){ptc(f.x+rr(-1,1)*s,rr(.3,1.2),f.z+rr(-1,1)*s,rr(-.3,.3),rr(1.8,3.6),rr(-.3,.3),rr(.4,.8),rr(.5,.9)*min(1.3,s+.3),-.3,pick([0xffc84a,0xff8a2a,0xff5a1a]),0,.9)}if(tick%9==0)ptc(f.x+rr(-1,1)*s,2,f.z+rr(-1,1)*s,rr(.2,.7),2.6,rr(-.3,.3),2.6,.9,1.5,0x24201e,1,.62);
-  if(!P.car&&hypot(P.x-f.x,P.z-f.z)<s*1.5&&tick%30==0)hurt(6);if(tick%90==0)scare(f.x,f.z,20,0);if(f.t>110||s<.15||hypot(f.x-P.x,f.z-P.z)>240){FR.splice(i,1);if(f.car)f.car.rm=T+14}}
+function fires(dt){for(let i=FR.length;i--;){const f=FR[i];f.t+=dt;if(f.car&&!f.car.del){f.x=f.car.x;f.z=f.car.z}const s=f.s;fogoP(f,s);
+  if(!P.car&&hypot(P.x-f.x,P.z-f.z)<s*1.5&&tick%30==0)hurt(6);if(f.t>110||s<.15||hypot(f.x-P.x,f.z-P.z)>240){FR.splice(i,1);if(f.car)f.car.rm=T+14}}
  if(P.car&&P.car.k=='bomb'&&I.fire){let b=null,bd=24;for(const f of FR){const d=hypot(f.x-P.x,f.z-P.z);if(d<bd){bd=d;b=f}}const c=P.car;water(c.x+cos(c.a)*2,3,c.z+sin(c.a)*2,b||{x:c.x+cos(c.a)*15,z:c.z+sin(c.a)*15,s:1},dt,.16)}}
 // ---- futebol ----
 function campo(i,j){const c=cell(i,j);if(c.lm&&c.lm.k=='estadio'&&hora(13,22.5))return c;return usoQ(c)=='campo'?c:null}

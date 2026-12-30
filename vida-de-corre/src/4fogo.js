@@ -1,0 +1,19 @@
+// ===== FOGO E EXPLOSAO: labaredas, fumaca que se mexe, brasas, e gente que entende o perigo =====
+const lar=(h,s=rr(0,1))=>(round(clamp(h,0,1)*255)<<16)|(round(s*255)<<8);
+function bola9(x,y,z,vx,vy,vz,l,s,g,al=1,h=1){if(PTC.length<760)PTC.push({x,y,z,vx,vy,vz,l,m:l,s,g,c:0,k:10,al,sd:rr(0,TAU),ht:h})}
+function fumo9(x,y,z,vx,vy,vz,l,s,g,c,al=.7){if(PTC.length<760)PTC.push({x,y,z,vx,vy,vz,l,m:l,s,g,c,k:9,al,sd:rr(0,TAU)})}
+function boomV(x,z,f=1){const m=calm?.5:1;ptc(x,1.4,z,0,0,0,.13,7*f,10,0xffe2a8,0,.5);ptc(x,1.2,z,0,0,0,.4,6*f,14,0xff8a2a,0,.4);ptc(x,.16,z,0,0,0,.42,1.5,30*f,0xffe2b0,3,.55);
+ for(let i=0;i<12*m;i++){const a=rr(0,TAU),q=rr(.6,3.6);bola9(x+cos(a)*.5,rr(.5,1.6),z+sin(a)*.5,cos(a)*q,rr(1.6,6.2),sin(a)*q,rr(.75,1.5),rr(.9,1.7)*f,rr(1.6,2.9)*f)}
+ for(let i=0;i<9*m;i++){const a=i/9*TAU+rr(-.2,.2),v=rr(6,10);fumo9(x+cos(a),.4,z+sin(a),cos(a)*v,rr(.2,.8),sin(a)*v,rr(.7,1.2),.7,3.4,0x8f7f6a,.42)}
+ for(let i=0;i<34*m;i++){const a=rr(0,TAU),v=rr(3,12);ptc(x,1,z,cos(a)*v,rr(4,13),sin(a)*v,rr(.7,1.7),rr(.05,.12),0,pick([0xffd060,0xff8a2a,0xffb040]),0,1)}
+ for(let k=0;k<7*m;k++)later(.18+k*.16,()=>fumo9(x+rr(-.9,.9),rr(1.4,2.6),z+rr(-.9,.9),rr(.1,.9),rr(3,4.6),rr(-.4,.4),rr(2.6,4.2),rr(1.3,2)*f,rr(1,1.6),pick([0x1a1817,0x2a2725,0x3a3532]),.82));
+ for(let k=0;k<2;k++)if(random()<.6)addFire(x+rr(-3.4,3.4),z+rr(-3.4,3.4),rr(.35,.6))}
+function fogoV(ok,ng){for(const f of FR){if(!ok(f.x,f.z))continue;const s=min(2.4,f.s),n=round(3+s*2.6),q=(f.sd??=rr(0,9));spr(f.x,.13,f.z,s*5.4,s*5.4,0,0,0xff6a14,.42+.28*ng+.1*sin(T*13+q)*sin(T*7.3),1);for(let k=0;k<n;k++){const a=k*2.4+q,r=k?s*(.3+.55*((k*.37+q)%1)):0,h=s*(k?.75+.55*((k*.61+q)%1):1.55)*(1+.12*sin(T*8+k*2+q)),w=s*(k?.55:.85);spr(f.x+cos(a)*r,h*.86,f.z+sin(a)*r,w,h,(k*.31+q)%1,8,0xffffff,.95)}}}
+function fogoP(f,s){if(tick%7==0)fumo9(f.x+rr(-.5,.5)*s,s*2.1,f.z+rr(-.5,.5)*s,rr(.2,.9),rr(2.2,3.2),rr(-.3,.3),rr(2.2,3.6),.55*s+.35,rr(.8,1.3),pick([0x1c1a19,0x2c2927,0x3c3835]),.62);if(tick%4==0)ptc(f.x+rr(-1,1)*s,rr(.4,1.6),f.z+rr(-1,1)*s,rr(-.5,.9),rr(2.4,4.6),rr(-.6,.6),rr(.6,1.3),rr(.035,.07),.0001,pick([0xffc04a,0xff7a1a]),0,1);
+ if((tick+(f.sd*7|0))%24==0&&s>.3)medoF(f,s)}
+// quem ve o fogo se afasta, olha de longe, avisa os outros e chama os bombeiros
+const FGF=['FOGO! Sai de perto!','Vai explodir! Corre!','Tá pegando fogo!','Afasta, gente! Afasta!'];
+function medoF(f,s){const r=6+s*3.4;let fala9=0;for(const p of PEDS){if(!civil(p)||p.inn)continue;const d=hypot(p.x-f.x,p.z-f.z);if(d>r+15||['liga','entra','rende','susto','abriga'].includes(p.st))continue;if(d<r){if(p.st=='flee'){p.t=max(p.t,2);continue}p.lie=0;p.ps=undefined;p.lug=null;p.tr9=null;p.fim9=null;p.st='flee';p.t=rr(2.5,5);p.fx=f.x;p.fz=f.z;p.c=null;p.mfg=T+20;if(!fala9++&&random()<.6)fala(p,pick(FGF),2)}else if(p.st=='walk'&&!(p.mfg>T-9)&&random()<.55){p.mfg=T+rr(14,30);p.ps=undefined;p.a=atan2(f.z-p.z,f.x-p.x);if(random()<.6){p.st='film';p.t=rr(5,12)}else{p.st='parado';p.ps=pick([12,15]);p.t=rr(4,9)}if(random()<.3)fala(p,pick(['Meu Deus, que fogaréu!','Alguém liga pro 193!','Tem gente lá dentro?']),2.2)}}
+ if(s>.8&&!f.cb){f.cb=1;if(!CARS.some(c=>c.k=='bomb'&&c.job)&&hypot(f.x-P.x,f.z-P.z)<120)later(rr(3,7),()=>{if(FR.includes(f)&&!CARS.some(c=>c.k=='bomb'&&c.job)){const p=PEDS.find(p=>civil(p)&&!p.menor&&hypot(p.x-f.x,p.z-f.z)<30&&(p.st=='film'||p.st=='parado'));if(p){p.st='film';p.t=6;fala(p,'Alô, bombeiros? Tem fogo aqui em '+zone[1]+'!',2.8)}callSvc('bomb',{t:'fogo',x:f.x,z:f.z})}})}}
+// motorista nao entra no fogo: para antes e da meia-volta
+function fogoC(c,dt,L){let v=null;const C=cos(c.a),S=sin(c.a);for(const f of FR){if(f.s<.3||f.car===c)continue;const dx=f.x-c.x,dz=f.z-c.z,u=dx*C+dz*S;if(u<-1||u>30+f.s*2||abs(-dx*S+dz*C)>f.s+c.t.W+1.4)continue;const g=u-c.t.L-f.s-5;v=min(v??99,max(0,g*.7));if(g<3&&abs(c.f||0)<1){c.fgT=(c.fgT||0)+dt;if(c.fgT>1.6){c.fgT=0;c.avT=0;c.cm9=c.pz9=null;c.turn=2.6;setRail(c,c.b,c.nA,L-c.s)}}}return v}
