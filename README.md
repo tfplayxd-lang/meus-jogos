@@ -67,11 +67,16 @@ bash capi-furia/build.sh
 - `4bici.js`: bicicleta de verdade
 - `4bola.js`: futebol com bola, goleiro e trave (campo, presídio e praia)
 - `4ocorre.js`: incêndios, raios, reportagem ao vivo, isolamento e perícia
-- `4ceu.js`: asa-delta, paraquedas, avião com faixa e balão
+- `4ceu.js`: asa-delta, avião com faixa e balão
 - `4forte.js`: carro-forte e comboio do Exército
 - `4estoque.js`: estoque das lojas e cofre de girar
 - `4arsenal.js`: guardar armas em casa e no porta-malas, registro e apreensão
 - `4zoo.js`: zoológico e área industrial
+- `4tuna.js`: oficina de tunagem (pintura, LED, aerofólio, rodas, motor, som) e venda de carros
+- `4racha.js`: rachas de rua com aposta, largada em estilo de cinema, operação da polícia e a história dos rachas
+- `4rango.js`: aplicativo de entregas, com mochila e capacete vermelhos
+- `4bairro.js`: vida de bairro (carro de som, gás, feira, sinuca, truco, festa, vans, rodoviária), engarrafamentos e agentes de trânsito
+- `4rumo.js`: a cidade percebe o caminho do jogador e puxa a história para esse lado
 - `3dados.js` e `3corpo.js`: corpo realista das pessoas (malha com ossos, roupas em peças, pele e animações de captura de movimento). `3dados.js` é gerado; corpo base MakeHuman (CC0) e movimentos do CMU mocap (uso livre)
 - `4casa.js`: casas para comprar, interiores por padrão, geladeira e móveis
 - `4vida.js`: táxi, ambulância e as três vidas (honesta, crime e polícia)
