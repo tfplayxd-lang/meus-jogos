@@ -98,6 +98,7 @@ bash capi-furia/build.sh
 - `4achado.js`: descobertas (INVESTIGAR) nas 77 cenas de quarteirão. As cenas ficam no fim do `2city.js` (`VN9`, `VNL`) e são escolhidas em `cenas9()`; a forma própria de cada casa fica em `casaF9()`.
 - `4cena.js`: cenas que se revezam no hospital (13), delegacia, oficina e lojas. O prédio do hospital está em `hospital9()` no `2city.js`.
 - `4evento.js`: grandes acontecimentos, um de cada vez (prédio em chamas, cruzeiro, baleia, chuvas estranhas, meteoro, boiada, galinhas, maratona).
+- `4marco.js`: os marcos dos bairros (28 construções únicas): gente, movimento e o que fazer em cada uma. A forma delas está em `marco9()` no `2city.js`.
 - `4abre.js`: tela de entrada com a cidade vista de cima em várias cenas
 - `4som.js`: todos os sons do jogo, criados por síntese (armas, sirenes, motores, chuva, passos, ambiente, instrumentos do rádio), com distância, lado e eco
 - `3dados.js` e `3corpo.js`: corpo realista das pessoas (malha com ossos, roupas em peças, pele e animações de captura de movimento). `3dados.js` é gerado; corpo base MakeHuman (CC0) e movimentos do CMU mocap (uso livre)
