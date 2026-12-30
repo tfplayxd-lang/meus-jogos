@@ -5,7 +5,7 @@ function rolaP(){if(state!='play'||P.car||P.down||P.qd||P.ent||P.swim||P.rol||P.
  let ok=0;for(const p of PEDS)if(p.st=='mao'&&p.tm_===P&&(p.pre>T||p.gt_>T&&!p.ap)&&hypot(p.x-P.x,p.z-P.z)<3.4){ok=1;p.gt_=0;p.pre=0;p.ap=1;p.cd=1.5;p.abr=T+1.3;p.ps=25}
  if(PRI&&PRI.ag>0){ok=1;PRI.ag=0;for(const g of PEDS)if(g.st=='gsep'&&g.gal===P)g.solT=T+1.1}
  if(ok){LUT.esq=T+1.3;if(!calm)SLW=max(SLW,.22);toast('Esquivou! Contra-ataque agora.',1.1);sfx('coin')}}
-function rolU(dt){const r=P.rol;if(!r)return false;r.t+=dt/.46;const v=9.4*(1-r.t*.45)*dt;P.x+=cos(r.a)*v;P.z+=sin(r.a)*v;P.a=r.a;P.v=6;P.mx=cos(r.a)*6;P.mz=sin(r.a)*6;near(P.x,P.z,.5,o=>{if(IN&&o===IN.o)return;const q=obbPush(P.x,P.z,.38,o);if(q){P.x+=q[0]*q[2];P.z+=q[1]*q[2]}});if(IN)for(const o of IN.cols){const q=obbPush(P.x,P.z,.34,o);if(q){P.x+=q[0]*q[2];P.z+=q[1]*q[2]}}if(r.t>=1)P.rol=null;return true}
+function rolU(dt){const r=P.rol;if(!r)return false;r.t+=dt/.46;const v=9.4*(1-r.t*.45)*dt;P.x+=cos(r.a)*v;P.z+=sin(r.a)*v;P.a=r.a;P.v=6;P.mx=cos(r.a)*6;P.mz=sin(r.a)*6;near(P.x,P.z,.5,o=>{if(IN&&(IN.gr||o===IN.o))return;const q=obbPush(P.x,P.z,.38,o);if(q){P.x+=q[0]*q[2];P.z+=q[1]*q[2]}});if(IN)for(const o of IN.cols){const q=obbPush(P.x,P.z,.34,o);if(q){P.x+=q[0]*q[2];P.z+=q[1]*q[2]}}if(r.t>=1)P.rol=null;return true}
 // so dois batem ao mesmo tempo; o golpe e avisado antes
 function vezG(p){if(p.pre===undefined||p.pre===0){let n=0;for(const q of PEDS)if(q!==p&&q.st=='mao'&&q.tm_===P&&(q.pre>T||q.gt_>T))n++;if(n>1){p.cd=rr(.35,.8);return 0}p.pre=T+.38;return 0}if(T<p.pre)return 0;p.pre=0;return 1}
 // ----- trava de mira -----
