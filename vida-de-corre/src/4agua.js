@@ -3,7 +3,7 @@ let AGL=[];
 function dentroO(O,x,z){let k=0,m=1e9;for(let i=0,j=O.length-1;i<O.length;j=i++){const a=O[i],b=O[j];if((a[1]>z)!=(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])k=!k;const dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1),0,1);m=min(m,hypot(x-a[0]-dx*t,z-a[1]-dz*t))}return k?m:0}
 // profundidade em metros (0 = seco)
 function fundoL(x,z){for(const l of AGL){const dx=x-l.x,dz=z-l.z;if(abs(dx)>90||abs(dz)>90)continue;const C=cos(l.a),S=sin(l.a),u=dx*C+dz*S,v=-dx*S+dz*C;if(l.O){const d=dentroO(l.O,u,v);if(d>.2)return min(1.2,d*.45)}else if(abs(u)<l.hx-.15&&abs(v)<l.hz-.15)return 1.2}return 0}
-function fundoM(x,z){const f=land(x,z);return f<-.4&&!onDock(x,z)&&!onRoad(x,z)?min(1.25,(-f-.4)*.17):0}
+function fundoM(x,z){const f=land(x,z);return f<-.4&&!onDock(x,z)&&!onRoad(x,z)&&!naPonte(x,z)?min(1.25,(-f-.4)*.17):0}
 function aguaP(){if(IN||P.car||P.vlt)return 0;return max(fundoL(P.x,P.z),PRI?0:fundoM(P.x,P.z))}
 function chuaa(x,z,n){sfx('splash',x,z,.1);for(let k=0;k<n;k++){const a=rr(0,TAU),v=rr(1,3.4);ptc(x+cos(a)*.3,.2,z+sin(a)*.3,cos(a)*v,rr(1.6,4),sin(a)*v,rr(.4,.8),rr(.1,.24),.3,0xd8f0f6,1,.85)}for(let k=0;k<3;k++)ptc(x,.19,z,0,0,0,.7+k*.4,.4+k*.3,1.8,0xf4fafa,3,.6)}
 function aguaU(dt){

@@ -1,0 +1,10 @@
+// ===== RELAMPAGO, LAVA RAPIDO E MUDANCAS DE BAIRRO =====
+// clarao que pisca duas ou tres vezes, as vezes com o raio caindo ali perto, e o trovao chega depois
+function relamp9(){const d=rr(.3,2.6);if(!calm){WX.fl=1;later(.13,()=>WX.fl=max(WX.fl,.55));later(.24,()=>WX.fl=max(WX.fl,.95));if(random()<.5)later(.42,()=>WX.fl=max(WX.fl,.6))}later(d,()=>sfx('trov'));if(random()<.2&&WX.k==3&&!PRI){const a=rr(0,TAU),r=rr(26,48),x=P.x+cos(a)*r,z=P.z+sin(a)*r;if(!PEDS.some(p=>hypot(p.x-x,p.z-z)<7)&&!CARS.some(c=>hypot(c.x-x,c.z-z)<7))later(.05,()=>raio(x,z,'chao'))}}
+// lava rapido: pare o carro embaixo do arco azul
+let LV9=null;
+function lavaP(){const c=P.car;if(!c||LV9||abs(c.f||0)>1.5||P.tx)return null;for(const l of LUGS())if(l.k=='lava9'&&hypot(l.x-c.x,l.z-c.z)<5.5)return{b:'LAVAR R$ 20',f(){if(SV.money<20)return toast('Falta dinheiro.');pay(-20,'Lava rápido');LV9={c,t:0,l}}};return null}
+function lavaU(dt){const w=LV9;if(!w)return;const c=w.c;w.t+=dt;if(c!==P.car||c.del){LV9=null;act=null;return}c.vx=c.vz=0;act={n:'LAVANDO O CARRO',q:w.t/4.5};if(tick%2==0)for(let k=0;k<2;k++){const s=k?1:-1;ptc(c.x-sin(c.a)*s*2.2+rr(-1.5,1.5),rr(1,2.6),c.z+cos(c.a)*s*2.2+rr(-1.5,1.5),sin(c.a)*s*2.5,rr(-1,1.4),-cos(c.a)*s*2.5,.6,rr(.15,.4),.6,w.t<2.6?0xf4fafc:0xb8e0f0,1,.6)}if(tick%26==0)sfx('splash',c.x,c.z,.1);if(w.t>4.5){c.lama=0;c.sgm=0;LV9=null;act=null;sfx('coin');toast('Carro brilhando!',1.8)}}
+// casa comprada que ficava onde o bairro mudou: o dinheiro volta
+const VST9=new Set();function mudou9(){if(tick%240||IN||state!='play'||!SV.casas)return;for(const k in SV.casas){if(VST9.has(k))continue;const h=SV.casas[k],m=CH.get(floor(h.z/CS)*NN+floor(h.x/CS));if(!m||!m.cols||hypot(h.x-P.x,h.z-P.z)>120)continue;let ok=0;for(const q of CH.values())for(const o of q.cols||[])if(o.d&&hkey(o)==k)ok=1;VST9.add(k);if(!ok){const v=h.v||8000;delete SV.casas[k];pay(v,'Casa indenizada');save();banner('O BAIRRO MUDOU','Sua casa daqui saiu do mapa. O valor pago voltou para você')}}}
+function climaU(dt){lavaU(dt);mudou9()}

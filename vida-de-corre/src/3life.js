@@ -289,7 +289,7 @@ function updCar(c,dt){c.off=0;if(c.blindado){if(c.hp<c.hpA)c.hp=c.hpA-(c.hpA-c.h
  if(c.tomb){desliza(c,dt);return}if(c.t.heli){heliU(c,dt);return}if(c.t.boat){if(c!=P.car){c.thr=0;c.st=0}drive(c,dt);barcoU(c,dt);return}
  switch(c.mode){case'bando':bandoU(c,dt);break;case'bonde':c.bonde==2?aiCar(c,dt):motoBonde(c,dt);break;case'park':if(abs(c.vx)+abs(c.vz)<.05&&!c.ls)return;c.thr=0;c.st=0;break;case'free':c.thr=0;c.st*=.95;break;
   case'pm':pmCar(c,dt);break;case'ai':case'amb':case'race':c.vj?vjCar(c,dt):c.mode=='amb'&&c.job?svcCar(c,dt):aiCar(c,dt);break}
- if(c==P.car||c.ls>0||c.direct){const n=onRoad(c.x,c.z);if(!n){const l=land(c.x,c.z);c.off=l<1?2.5:c.k=='moto'||trD(c.x,c.z)<4?.06:c.t==CT.mandacaru?.12:.35;if(l<-4){c.sink=(c.sink||0)+dt;c.y=-c.sink*1.1;c.off=4;if(c==P.car&&c.sink>.8)leave(1);if(c.sink>2.5)c.rm=T}}}
+ if(c==P.car||c.ls>0||c.direct){const n=onRoad(c.x,c.z);if(!n){const l=naPonte(c.x,c.z)?40:land(c.x,c.z);c.off=l<1?2.5:c.k=='moto'||trD(c.x,c.z)<4?.06:c.t==CT.mandacaru?.12:.35;if(l<-4){c.sink=(c.sink||0)+dt;c.y=-c.sink*1.1;c.off=4;if(c==P.car&&c.sink>.8)leave(1);if(c.sink>2.5)c.rm=T}}}
  drive(c,dt);chao(c,dt);if(c.ls>0)c.ls-=dt;if(c==P.car||c.ls>0||c.direct||c.avT||c.turn>0||c.mode=='free')carStatic(c)}
 // ===== POLICIA =====
 let lastC=null,rdT=0;const RADIO=['Central, suspeito à vista em ','Atenção, viaturas: ocorrência em ','Cerquem as saídas de ','Reforço a caminho de '];function police_say(t){if(T<rdT)return;rdT=T+7;const e=$('rad');e.textContent='Rádio da polícia: '+t;e.className='on';radT=4.5}
