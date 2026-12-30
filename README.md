@@ -102,6 +102,7 @@ bash capi-furia/build.sh
 - `4barco.js`: barcos com piloto, batida, casco que afunda e que só andam na água; pescadores e boias nas piscinas.
 - `4cela.js`: rotina do preso (cela, banho de sol, serviço, sirene), portão, camburão e portas das celas. O prédio do presídio está em `presidio9()` no `2city.js`.
 - `4caos.js`: mangueira de bombeiro, incêndio que se espalha, manifestações com placas, pichadores e pichações, máquinas no campo e varandas com gente.
+- `4tempo.js`: trovão distante, gente que corre da chuva, guarda-chuva que abre e fecha e quem espera na porta.
 - `4abre.js`: tela de entrada com a cidade vista de cima em várias cenas
 - `4som.js`: todos os sons do jogo, criados por síntese (armas, sirenes, motores, chuva, passos, ambiente, instrumentos do rádio), com distância, lado e eco
 - `3dados.js` e `3corpo.js`: corpo realista das pessoas (malha com ossos, roupas em peças, pele e animações de captura de movimento). `3dados.js` é gerado; corpo base MakeHuman (CC0) e movimentos do CMU mocap (uso livre)

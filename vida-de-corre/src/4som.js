@@ -136,7 +136,7 @@ function giro9(c,dt){const v=hypot(c.vx||0,c.vz||0),vm=(c.t.v||30)*1.02,G=[.17,.
 function motor9(id,c,dt,v,o){const m=mot9(c),B=BM9[m],q=giro9(c,dt),rpm=B[2]+(B[3]-B[2])*q,x=ss(B[0]*1.25,B[1]*.82,rpm),r=(c.vr=='scooter'?1.18:c.vr=='chopper'?.62:c.t.boat?.8:1)*(o.d||1);if(c.sh9>T)v*=.5;laco9(id+'a','L_'+m+'a',v*sqrt(1-x),{...o,r:rpm/B[0]*r});if(!o.um||x>.5)laco9(id+'b','L_'+m+'b',v*.82*sqrt(x),{...o,r:rpm/B[1]*r});return q}
 const dop9=(x,z,vx,vz)=>{const dx=x-P.x,dz=z-P.z,d=hypot(dx,dz)||1,c=P.car,ax=c?c.vx:0,az=c?c.vz:0;return clamp(1-((vx-ax)*dx+(vz-az)*dz)/d/340*1.35,.8,1.25)};
 function som9(){if(!ac||!fxB||ac.state!='running')return;const on=state=='play'&&SV.sound;if(on)passo9();if(fr%3)return;uq9++;const t=ac.currentTime,dt=.05;if(rvS){rvS.gain.setTargetAtTime(IN?0:1.1,t,.1);rvI.gain.setTargetAtTime(IN?1.2:0,t,.1)}
- if(on)try{const c=P.car||P.tx,ab=IN?.4:1,v=c?hypot(c.vx||0,c.vz||0):0,car=c&&c.k!='moto'&&c.k!='quadri'&&!c.t.boat&&c.vr!='bici',ng=1-ss(5.6,6.8,tod)*(1-ss(17.6,18.9,tod));
+ if(on)try{const c=P.car||P.tx,ab=IN?.4:1,v=c?hypot(c.vx||0,c.vz||0):0,car=c&&c.k!='moto'&&c.k!='quadri'&&!c.t.boat&&c.vr!='bici',ng=L_NG();
   // o carro do jogador: motor, pneu no asfalto e pneu cantando
   if(c&&c.vr!='bici'&&!c.t.heli&&!c.dead&&c.hp>0){const th=max(0,c.thr||0),q=motor9('eu',c,dt,.20+.17*th+.05*(c.rp9||0),{lp:900+(th?5200:1500)*(.35+(c.rp9||0)),c:.045});if(!c.t.boat){const te=c.sf==1;laco9('rod','L_rod',min(.34,v*.0105)*(te?1.5:1),{r:.7+v*.016,lp:te?2600:1500});if(WX.wet>.25&&v>3)laco9('rodm','L_rodm',min(.26,v*.009)*WX.wet,{r:.8+v*.008});const l=abs(-c.vx*sin(c.a)+c.vz*cos(c.a)),k=clamp((l-3.2)/7,0,1)*(v>6?1:0)+(c.hb&&v>6?.45:0);if(k>.05&&!te)laco9('chi','L_chi',min(.42,k*.42)*(1-.55*WX.wet),{r:.82+min(.35,v*.009)+(c.k=='moto'?.2:0)})}else if(v>2)laco9('rodm','L_rodm',min(.4,v*.02),{r:.6+v*.01,lp:5000})}
   // transito em volta, com efeito doppler
@@ -146,7 +146,7 @@ function som9(){if(!ac||!fxB||ac.state!='running')return;const on=state=='play'&
   // helicopteros
   let hv=0,hp=0;const H=(x,z,y)=>{const d=hypot(x-P.x,z-P.z,y||0),a=.5*(1-clamp(d/170,0,1))**1.5;if(a>hv){hv=a;hp=PAN9(x)}};if(heli)H(heli.x,heli.z,heli.y);for(const k of CARS)if(k.t.heli&&k.lig)H(k.x,k.z,k===c?0:k.alt||0);laco9('hel','L_hel',hv*ab,{p:hp,lp:clamp(9000*hv*2,700,9000),r:c&&c.t.heli?.92+abs(c.vy||0)*.01:1,eco:.1});
   // tempo e lugar
-  const ch=WX.r,dn=IN||car;laco9('ch1','L_ch1',ch*(dn?.05:.3),{lp:dn?1400:14000,c:.3});if(ch>.5||WX.k==3)laco9('ch2','L_ch2',ch*(WX.k==3?1:.5)*(dn?.1:.36),{lp:dn?900:12000,c:.3});if(dn)laco9('tel','L_tel',ch*.34,{c:.3});
+  const ch=WX.r,dn=IN||car;laco9('ch1','L_ch1',ch*(dn?.05:.3),{lp:dn?1400:14000,c:.3});if(ch>.45)laco9('ch2','L_ch2',ch*(.4+.6*ss(.55,.95,WX.r))*(dn?.1:.36),{lp:dn?900:12000,c:.3});if(dn)laco9('tel','L_tel',ch*.34,{c:.3});
   const cal=ab*(car?.25:1)*(1-.8*ch);if(ng<.97)laco9('dia','L_dia',.2*(1-ng)*cal,{c:.6});if(ng>.03)laco9('noi','L_noi',.24*ng*cal,{c:.6});if(uq9%40==1){const l=land(P.x,P.z);mar9=clamp(1-(l-6)/75,0,1)}if(mar9>.02)laco9('mar','L_mar',mar9*.34*ab*(car?.3:1),{c:.6});
   let fv=0,fp=0;for(const f of FR){const d=hypot(f.x-P.x,f.z-P.z),a=min(1.4,f.s||1)*.4*clamp(1-d/45,0,1);if(a>fv){fv=a;fp=PAN9(f.x)}}laco9('fog','L_fog',min(.6,fv)*ab,{p:fp,c:.2});laco9('bur','L_bur',bur9*.26*(P.car?.4:1),{c:.4,lp:IN?1500:7000})
  }catch(e){}
