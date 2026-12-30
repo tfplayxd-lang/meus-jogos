@@ -102,7 +102,7 @@ function pisca(c,o){return o}
 // ===== TRANSITO: ponto de onibus, taxi, blitz e seta =====
 const BLZ={on:0};
 const LUGS=function*(){for(const m of CH.values())if(m.lug)for(const l of m.lug)yield l};
-function parada(c,dt,f){let q=c.par;if(q){if(c.nA!=q.nA||T>q.lim){c.par=null;c.avL=0;c.parN=T+14;return null}const d=q.s-c.s;c.avL=d<16?q.la:0;if(d<1.1||f<.5&&d<3){if(!q.ok){q.ok=1;q.lim=T+q.t+6;parou(c,q)}q.t-=dt;if(q.t<0){c.par=null;c.avL=0;c.parN=T+14}return 0}return max(.6,d*.62)}
+function parada(c,dt,f){if(c.stp9)return 0;let q=c.par;if(q){if(c.nA!=q.nA||T>q.lim){c.par=null;c.avL=0;c.parN=T+14;return null}const d=q.s-c.s;c.avL=d<16?q.la:0;if(d<1.1||f<.5&&d<3){if(!q.ok){q.ok=1;q.lim=T+q.t+6;parou(c,q)}q.t-=dt;if(q.t<0){c.par=null;c.avL=0;c.parN=T+14}return 0}return max(.6,d*.62)}
  if((tick+c.id)%14||T<(c.parN||0)||c.turn>0)return null;const C=cos(c.a),S=sin(c.a),rel=(x,z)=>{const dx=x-c.x,dz=z-c.z;return[dx*C+dz*S,-dx*S+dz*C]},L=hypot(NX[c.b]-NX[c.nA],NZ[c.b]-NZ[c.nA]),fim=L-NR[c.b]-9,bota=(u,t,la,k)=>{if(c.s+u>fim||c.s+u<NR[c.nA]+3)return null;c.par={nA:c.nA,s:c.s+u,t,la,k,lim:T+22};return null};
  if(c.k=='bus'){for(const l of LUGS())if(l.k=='ponto'){const r=rel(l.x,l.z);if(r[0]>7&&r[0]<34&&r[1]>.5&&r[1]<9)return bota(r[0]+1.5,rr(5,8),.9,l)}}
  if(BLZ.on&&!c.t.pol&&c.k!='moto'&&c.bz!==BLZ.id){const r=rel(BLZ.x,BLZ.z);if(r[0]>6&&r[0]<30&&abs(r[1])<9&&cos(c.a-BLZ.a)>.7){c.bz=BLZ.id;if(random()<.6)return bota(r[0],rr(3,6),0,'blz')}}
