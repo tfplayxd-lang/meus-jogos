@@ -78,6 +78,10 @@ bash capi-furia/build.sh
 - `4bairro.js`: vida de bairro (carro de som, gás, feira, sinuca, truco, festa, vans, rodoviária), engarrafamentos e agentes de trânsito
 - `4rumo.js`: a cidade percebe o caminho do jogador e puxa a história para esse lado
 - `4molha.js`: chuva em perspectiva, respingos, água levantada pelos pneus e lixo levado pelo vento
+- `4lixo.js`: sacos, caixas e lixeiras com física; o saco estoura e espalha lixo pequeno
+- `4trafego.js`: motoristas que desviam dando seta, reação à batida, briga de trânsito e obra na pista
+- `4quintal.js`: vida nas casas (churrasco, varal, tanque, varrer, lavar o carro, gente entrando e saindo) e moradores das barracas
+- `4abre.js`: tela de entrada com a cidade vista de cima em várias cenas
 - `4som.js`: todos os sons do jogo, criados por síntese (armas, sirenes, motores, chuva, passos, ambiente, instrumentos do rádio), com distância, lado e eco
 - `3dados.js` e `3corpo.js`: corpo realista das pessoas (malha com ossos, roupas em peças, pele e animações de captura de movimento). `3dados.js` é gerado; corpo base MakeHuman (CC0) e movimentos do CMU mocap (uso livre)
 - `4casa.js`: casas para comprar, interiores por padrão, geladeira e móveis
