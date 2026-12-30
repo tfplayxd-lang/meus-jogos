@@ -88,6 +88,7 @@ bash capi-furia/build.sh
 - `4clima.js`: relâmpago e trovão, lava rápido e casas compradas em quarteirões que mudaram. Rios, pontes, placas e quarteirões novos ficam em `2city.js`.
 - `4aero.js`: Aeroporto Alvorada (aviões que pousam e decolam, viagem entre cidades), lugares abandonados com relíquias e moradores que chegam de carro na garagem. As cinco ilhas novas, os túneis e os bairros com cara própria (`N10`) ficam em `2city.js`.
 - `4pedag.js`: 15 pedágios com cancela que quebra e alarme, Polícia Rodoviária com camburão, radar no poste e radar na mão de policial escondido, venda na beira da estrada.
+- `4fest.js`: praia cheia e vôlei, Boulevard Fantasia (18 atrações), fantasiados, Gambá Noturno e a lista de segredos.
 - `4abre.js`: tela de entrada com a cidade vista de cima em várias cenas
 - `4som.js`: todos os sons do jogo, criados por síntese (armas, sirenes, motores, chuva, passos, ambiente, instrumentos do rádio), com distância, lado e eco
 - `3dados.js` e `3corpo.js`: corpo realista das pessoas (malha com ossos, roupas em peças, pele e animações de captura de movimento). `3dados.js` é gerado; corpo base MakeHuman (CC0) e movimentos do CMU mocap (uso livre)
