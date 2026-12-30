@@ -1,6 +1,6 @@
 // ===== MAPA EDITADO: o que o jogador tirou, colocou ou trocou (roda tambem no trabalhador) =====
 const MKEY='brazukasmapa';let EDT=null,EX=new Map();const PECAS=new Map(),FONTE=new Map();
-function normE(o){o=o&&typeof o=='object'?o:{};return{v:o.v||{},n:o.n||{},r:Array.isArray(o.r)?o.r:[],a:Array.isArray(o.a)?o.a:[],q:o.q||{}}}
+function normE(o){o=o&&typeof o=='object'?o:{};const g=o.g||97,M=k=>g==129?k:((k-k%g)/g)*129+k%g,K=(q,s)=>{const u={};for(const k in q||{})u[s?k[0]+M(+k.slice(1)):M(+k)]=q[k];return u};return{g:129,v:K(o.v,1),n:K(o.n),r:Array.isArray(o.r)?o.r:[],a:Array.isArray(o.a)?o.a:[],q:K(o.q)}}
 {let o=null;try{o=self.EDTX||JSON.parse(localStorage.getItem(MKEY))}catch(e){}EDT=normE(o)}
 const CSE=128;let cseV=0;
 function indexaE(cs,nn){cseV=nn;EX.clear();PECAS.clear();const g=k=>{let e=EX.get(k);if(!e)EX.set(k,e={r:[],a:[]});return e};for(const r of EDT.r)g(r[1]*nn+r[0]).r.push(r);EDT.a.forEach((a,n)=>{g(floor(a.z/cs)*nn+floor(a.x/cs)).a.push(a)});for(const k in EDT.q)g(+k).q=EDT.q[k]}

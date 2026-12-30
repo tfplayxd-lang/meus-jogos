@@ -86,6 +86,7 @@ bash capi-furia/build.sh
 - `4pede.js`: pedido de comida pelo Rango Já, com entregador que vem até você
 - `4quintal.js`: vida nas casas (churrasco, varal, tanque, varrer, lavar o carro, gente entrando e saindo) e moradores das barracas
 - `4clima.js`: relâmpago e trovão, lava rápido e casas compradas em quarteirões que mudaram. Rios, pontes, placas e quarteirões novos ficam em `2city.js`.
+- `4aero.js`: Aeroporto Alvorada (aviões que pousam e decolam, viagem entre cidades), lugares abandonados com relíquias e moradores que chegam de carro na garagem. As cinco ilhas novas, os túneis e os bairros com cara própria (`N10`) ficam em `2city.js`.
 - `4abre.js`: tela de entrada com a cidade vista de cima em várias cenas
 - `4som.js`: todos os sons do jogo, criados por síntese (armas, sirenes, motores, chuva, passos, ambiente, instrumentos do rádio), com distância, lado e eco
 - `3dados.js` e `3corpo.js`: corpo realista das pessoas (malha com ossos, roupas em peças, pele e animações de captura de movimento). `3dados.js` é gerado; corpo base MakeHuman (CC0) e movimentos do CMU mocap (uso livre)
