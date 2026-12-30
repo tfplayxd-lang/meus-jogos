@@ -373,7 +373,7 @@ function updPed(p,dt){p.t-=p.st=='down'?0:dt;p.hit=0;if(p.cap9){capoPed(p,dt);re
      if(s.ty&&s.ty<3)p.k=nk;else p.dr^=1}
    if(p.hit&&random()<.03)p.dr^=1;break}
   case'idle':p.v=0;if(p.t<0)p.st='walk';break;
-  case'flee':{if(!isFinite(p.fx+p.fz)){p.fx=p.x+rr(-3,3);p.fz=p.z+rr(-3,3)}const a=atan2(p.z-p.fz,p.x-p.fx)+(p.hit?rr(-1.6,1.6):sin(p.ph*.2)*.3);go(p,p.x+cos(a)*6,p.z+sin(a)*6,(p.man?3.4:5.4+p.id%5*.4),dt);if(!p.menor&&random()<dt*(p.gs==3?.14:.035)&&(p.v||0)>3){tropeca(p,cos(p.a)*3.4,sin(p.a)*3.4);break}if(p.t<0){p.st='walk';p.c=null;p.cr=null}break}
+  case'flee':{if(!isFinite(p.fx+p.fz)){p.fx=p.x+rr(-3,3);p.fz=p.z+rr(-3,3)}const a=atan2(p.z-p.fz,p.x-p.fx)+(p.hit?rr(-1.6,1.6):sin(p.ph*.2)*.3);go(p,p.x+cos(a)*6,p.z+sin(a)*6,(p.man?3.6:(p.sus9>T?6.9:5.9)+p.id%5*.4),dt);if(!p.menor&&random()<dt*(p.gs==3?.14:.035)&&(p.v||0)>3){tropeca(p,cos(p.a)*3.4,sin(p.a)*3.4);break}if(p.t<0){p.st='walk';p.c=null;p.cr=null}break}
   case'cower':p.v=0;if(p.t<0)p.st='walk';break;case'film':p.v=0;p.a+=angd(p.a,atan2(P.z-p.z,P.x-p.x))*dt*4;if(p.t<0)p.st='walk';break;
   case'cop':{if(stars){copFoot(p,hypot(P.x-p.x,P.z-p.z),dt);break}p.cop=0;p.pat=1;p.gun=0;p.cv=null;p.ps=undefined;p.st='walk';p.c=null;break}
   case'thief':{const e=p.wp;if(!e||go(p,e[0],e[1],p.sp||5,dt)<1.4){const n=nearE(p.x,p.z);const t=n?(p.nd!==undefined&&ADJ[p.nd]?pick(ADJ[p.nd]):(hypot(NX[n.a]-P.x,NZ[n.a]-P.z)>hypot(NX[n.b]-P.x,NZ[n.b]-P.z)?n.a:n.b)):nid(34,32);p.nd=t;p.wp=[NX[t]+rr(-6,6),NZ[t]+rr(-6,6)]}break}
