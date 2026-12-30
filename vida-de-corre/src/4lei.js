@@ -2,7 +2,7 @@
 const LEI={let:-9,ab:null,nx:0,rd:null,cm:0,vl:0,e:null,lg:null,cp:0,rt:8,q:null};
 // forca letal so vale depois de tiro seu, ataque a policial ou assalto grande
 const letal9=()=>T<LEI.let;const grave9=(s=45)=>{LEI.let=max(LEI.let,T+s)};
-const polV=o=>o.t.pol&&(o.k=='pm'||o.vr=='ronda');
+const polV=o=>o.t.pol&&(o.k=='pm'||o.k=='prf'||o.vr=='ronda');
 MT.ronda={...MT.naked,nm:'Moto da Ronda',pol:1,crew:['cop',1],v:58,ac:24};
 // ----- moto da ronda: dupla patrulhando, e entra na perseguicao -----
 function dupla9(e,o){const L=[];for(let k=0;k<2;k++){const s=e.s-k*6;if(s<NR[e.a_]+2)break;const p=onEdge(e.a_,e.b_,s,lane(e.a_,e.b_,2));const c=mkCar('moto',p[0],p[1],atan2(p[3],p[2]),{vr:'ronda',col:0xf2f4f6,drv:1,mode:'ai',per:1,vf:1.12,...o});motoT(c,'ronda');setRail(c,e.a_,e.b_,s);c.vx=cos(c.a)*11;c.vz=sin(c.a)*11;L.push(c)}return L}
