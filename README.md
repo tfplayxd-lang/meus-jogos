@@ -95,6 +95,7 @@ bash capi-furia/build.sh
 - `4chao.js`: mato que amassa com rastro de pneu, placas que caem e esbarrão entre pessoas.
 - `4coleta.js`: caminhão de lixo com garis, morador levando a sacola e técnico de internet puxando cabo.
 - `4monstro.js`: Arena do Barro, carros monstro, prova do jogador e apresentação em cidade do interior.
+- `4achado.js`: descobertas (INVESTIGAR) nas 77 cenas de quarteirão. As cenas ficam no fim do `2city.js` (`VN9`, `VNL`) e são escolhidas em `cenas9()`; a forma própria de cada casa fica em `casaF9()`.
 - `4abre.js`: tela de entrada com a cidade vista de cima em várias cenas
 - `4som.js`: todos os sons do jogo, criados por síntese (armas, sirenes, motores, chuva, passos, ambiente, instrumentos do rádio), com distância, lado e eco
 - `3dados.js` e `3corpo.js`: corpo realista das pessoas (malha com ossos, roupas em peças, pele e animações de captura de movimento). `3dados.js` é gerado; corpo base MakeHuman (CC0) e movimentos do CMU mocap (uso livre)
