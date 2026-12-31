@@ -5,13 +5,11 @@ function sorteiaM(c){const d=zone&&zone[1],pob=['favela','rural'].includes(zone[
 // limite de curva de cada carro alto: passou disso, ele levanta as rodas
 const TIP={perua:32,van:34,bus:15.5,bau:15,lixo:19,bomb:22,camx:20,guincho:27,cforte:36,lanches:28,marmitao:41,mandacaru:45,monstro:42,resg:42},GIRO={bus:1.25,bau:1.25,lixo:1.55,bomb:1.7,camx:1.6,limo:1.9,guincho:2,blin:2,perua:2.6};
 function guia(c,m,dt){c.hb=c.k=='moto'?0:I.hb;let th=0,st=0;const f=c.f||0;
- if(I.kb){th=I.th;st=I.sr}
+ if(I.kb){th=I.th||(I.gas?1:0);st=I.sr}
  else if(SV.vol){st=clamp(I.x*1.15,-1,1);st=sign(st)*Math.pow(abs(st),1.4);th=I.gas?1:0}
- else if(m>.16){const w=atan2(I.z,I.x),d=angd(c.a+(c.yr||0)*.11,w);
-  if(abs(d)>(c.rev?1.75:2.3)&&f<4.5){c.rev=1;th=-m;st=f<-.4?clamp(-angd(c.a+PI,w)*1.9,-1,1):0}
-  else{c.rev=0;st=clamp(d*2,-1,1);th=max(m,.35);if(abs(d)>1&&f>13)th=-.3;else if(abs(d)>.6&&f>19)th=.15}}
- else c.rev=0;
- if(I.brk){th=f>1?-1:-.75;if(!I.kb&&!SV.vol&&m>.2&&f<1)st=clamp(-angd(c.a+PI,atan2(I.z,I.x))*2,-1,1)}
+ // o controle so aponta para onde virar; quem anda e o pedal
+ else{th=I.gas?1:0;if(m>.16){const w=atan2(I.z,I.x),d=angd(c.a+(c.yr||0)*.11,w);if(f<-.4||I.brk&&f<1)st=clamp(-(abs(d)<PI/2?d:angd(c.a+PI,w))*2,-1,1);else{st=clamp(d*2,-1,1);if(th&&abs(d)>1&&f>13)th=.25;else if(th&&abs(d)>.6&&f>19)th=.55}}}
+ if(I.brk)th=f>1?-1:-.8;
  // o volante gira aos poucos e volta mais rapido
  c.st+=(st-c.st)*min(1,dt*(abs(st)<abs(c.st)?15:10));c.thr+=clamp(th-c.thr,-dt*9,dt*6);if(!th&&abs(c.thr)<.05)c.thr=0;c.brk=th<0;
  if(c.k=='moto')empina(c,dt)}
