@@ -121,6 +121,7 @@ Não tem etapa de montagem: edite os arquivos de `treta-mortal/` e recarregue a 
 - `4tempo.js`: trovão distante, gente que corre da chuva, guarda-chuva que abre e fecha e quem espera na porta.
 - `4fluxo.js`: movimento de carros e pessoas por lugar e hora, regras de cruzamento, grupos na calçada, memória de perigo
 - `4mente.js`: inteligência das pessoas: mapa de custo do chão, caminho planejado (A*), desvio, olhar antes de atravessar, bancos e cadeiras, papéis, fuga com abrigo, ronda e cerco da polícia
+- `5luz.js`: imagem final: sombra de contato, brilho das luzes, nitidez e cor; níveis alto, médio e baixo (`SV.gf`)
 - `5mapa.js`: tela do mapa e minimapa
 - `3mapad.js`: pintura do mapa e planta dos prédios; gerado por `ferramentas/mapa1.js` (rodar em 4 partes: 0 30, 30 52, 52 82, 82 128) e depois `ferramentas/mapa2.py`
 - `4abre.js`: tela de entrada com a cidade vista de cima em várias cenas
