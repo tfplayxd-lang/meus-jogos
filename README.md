@@ -1,16 +1,17 @@
-# Brazukas, Capi Fúria e Treta Mortal
+# Brazukas, Capi Fúria, Treta Mortal e Costa Caju
 
-Três jogos para celular na horizontal, que também funcionam no computador. São feitos em HTML e JavaScript, sem bibliotecas externas.
+Quatro jogos para celular na horizontal, que também funcionam no computador. São feitos em HTML e JavaScript, sem bibliotecas externas.
 
 | Jogo | O que é | Pasta |
 |---|---|---|
 | Brazukas (antes Vida de Corre) | Mundo aberto 3D visto de cima, com cinco ilhas ligadas por pontes | `vida-de-corre/` |
 | Capi Fúria | Run and gun em pixel art, com 5 fases e 5 chefes | `capi-furia/` |
 | Treta Mortal | Luta em 3D no estilo Mortal Kombat, com 4 lutadores, 6 arenas e fatalities | `treta-mortal/` |
+| Costa Caju | Mundo aberto em pixel 3D visto de cima, numa ilha de 3 km, com 10 missões | `costa-caju/` |
 
 ## Jogar
 
-Abra o `index.html` da pasta do jogo no navegador. O Brazukas e o Treta Mortal precisam de WebGL2.
+Abra o `index.html` da pasta do jogo no navegador. O Brazukas, o Treta Mortal e o Costa Caju precisam de WebGL2.
 
 Para jogar por um link, ative o GitHub Pages em **Settings > Pages**, com a branch `main` e a pasta `/ (root)`.
 
@@ -140,6 +141,22 @@ Não tem etapa de montagem: edite os arquivos de `treta-mortal/` e recarregue a 
 - `3world.js`: cenários e fases
 - `4game.js`: jogabilidade, inimigos e chefes
 - `5ui.js`: telas e controles
+
+### Costa Caju
+
+Não tem etapa de montagem: edite os arquivos de `costa-caju/` e recarregue a página. A ordem dos scripts no `index.html` importa, porque os últimos estendem os primeiros.
+
+- `engine.js`: gráficos em WebGL2, materiais, luz e brilho
+- `world1.js`, `world2.js`, `world3.js`: terreno, ruas, prédios, objetos e praia
+- `wild.js`, `mundo.js`: lugares secretos, descobertas e asa-delta
+- `models.js`, `gente.js`: veículos, personagens, roupas e rostos
+- `sim.js`: física, trânsito e pedestres
+- `game.js`: câmera, controles e painel
+- `combat.js`, `police.js`, `crime.js`: luta, armas, polícia e crimes
+- `life.js`, `rua.js`, `brain.js`: vida na cidade, animais, luz da noite e comportamento das pessoas
+- `praia.js`: ondas, surfistas e gente da praia
+- `inside.js`, `plantas.js`, `casas.js`: interiores, estilos de casa e jogos dentro de casa
+- `eventos.js`, `historia.js`, `missoes.js`: eventos raros, cenas e missões
 
 ## Progresso salvo
 
