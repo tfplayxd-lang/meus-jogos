@@ -34,7 +34,7 @@ const PLAIN=0,PAINT=1,PAINT2=2,LEAF=3,CORR=4,SIDING=5,WINDOW=6,SIGN=7,HEAD=8,TAI
 const cv=document.getElementById('gl');
 const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
 const VS=`#version 300 es
-precision highp float;precision highp int;
+precision highp float;precision highp sampler2D;precision highp int;
 layout(location=0)in vec3 aP;layout(location=1)in vec4 aN;layout(location=2)in vec4 aC;layout(location=3)in vec2 aU;
 layout(location=4)in vec4 i0;layout(location=5)in vec4 i1;layout(location=6)in vec4 i2;layout(location=7)in vec4 iA;layout(location=8)in vec4 iB;
 uniform mat4 uVP,uSVP;uniform float uT;
@@ -45,7 +45,7 @@ void main(){int m=int(aC.a*255.+.5);int fl=int(iB.a*255.+.5);vec4 p=vec4(aP,1.);
  vC=(m==1||m==21)?iA.rgb:m==2?iB.rgb:aC.rgb;vA=iA.a;vM=ivec2(m,fl);vU=aU;vW=w;
  gl_Position=uVP*vec4(w,1.);vK=gl_Position;vS=uSVP*vec4(w+normalize(vN+1e-5)*.11,1.);}`;
 const FS=`#version 300 es
-precision highp float;precision highp int;precision highp sampler2DShadow;
+precision highp float;precision highp sampler2D;precision highp int;precision highp sampler2DShadow;
 in vec3 vW,vN;in vec4 vS;in vec2 vU;in vec4 vK;flat in vec3 vC;flat in ivec2 vM;flat in float vA;
 layout(location=0)out vec4 oC;layout(location=1)out vec4 oN;
 uniform sampler2DShadow uSh;uniform sampler2D uSg;uniform vec3 uSun,uCam,uShade,uAmb;uniform float uT,uNight;uniform vec4 uFade;uniform vec2 uRes;uniform vec4 uL[16];uniform vec4 uWx;uniform vec3 uFogC;uniform vec2 uVw;uniform float uTr,uGl,uFr;uniform vec3 uLc[16];uniform int uLn;
@@ -127,17 +127,17 @@ c+=uWx.w*vec3(.3,.33,.42);
  if(uWx.y>.01){float d=length(vW.xz-uVw)+(ns(vW.xz*.05+uT*.05)-.5)*16.;c=mix(c,uFogC*max(uAmb,vec3(.35)),uWx.y*(.16+.8*smoothstep(3.,27.,d)));}
  oC=vec4(c,uTr>.5?vA:clamp(glow*(m==10?1.:m==8||m==9||m==25?.95:m==24?.75:uNight*.62),0.,1.));oN=vec4(n*.5+.5,edge);}`;
 const SFS=`#version 300 es
-precision highp float;precision highp int;in vec2 vU;flat in ivec2 vM;in vec3 vW;in vec3 vN;in vec4 vS;in vec4 vK;flat in vec3 vC;flat in float vA;
+precision highp float;precision highp sampler2D;precision highp int;in vec2 vU;flat in ivec2 vM;in vec3 vW;in vec3 vN;in vec4 vS;in vec4 vK;flat in vec3 vC;flat in float vA;
 void main(){if(vM.x==21||vM.x==10||vM.x==34||vM.x==35)discard;if(vM.x==20){vec2 g=vU*3.2;vec2 a=abs(fract(vec2(g.x+g.y,g.x-g.y))-.5);if(max(a.x,a.y)<.36)discard;}}`;
 const PVS=`#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}`;
 const PFS=`#version 300 es
-precision highp float;uniform sampler2D uC,uN,uD;uniform vec2 uNF;uniform float uNight,uGl;uniform sampler2D uB;uniform vec4 uWx;out vec4 o;
+precision highp float;precision highp sampler2D;uniform sampler2D uC,uN,uD;uniform vec2 uNF;uniform float uNight,uGl;uniform sampler2D uB;uniform vec4 uWx;out vec4 o;
 float ld(ivec2 p){float z=texelFetch(uD,p,0).r*2.-1.;return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-z*(uNF.y-uNF.x));}
 void main(){ivec2 p=ivec2(gl_FragCoord.xy),s=textureSize(uC,0)-1;vec3 c=texelFetch(uC,p,0).rgb;vec4 n=texelFetch(uN,p,0);
  ivec2 L=max(p-ivec2(1,0),0),R=min(p+ivec2(1,0),s),D=max(p-ivec2(0,1),0),U=min(p+ivec2(0,1),s);
  float d=ld(p),l=ld(L),r=ld(R),b=ld(D),u=ld(U);
- float t=.0045*d;vec2 lap=vec2(l+r-2.*d,b+u-2.*d);
+ float t=max(.0045*d,d*d/uNF.x*.00064);vec2 lap=vec2(l+r-2.*d,b+u-2.*d);
  vec4 nl=texelFetch(uN,L,0),nr=texelFetch(uN,R,0),nb=texelFetch(uN,D,0),nu=texelFetch(uN,U,0);
  float mn=min(min(l,r),min(b,u));float en=mn==l?nl.a:mn==r?nr.a:mn==b?nb.a:nu.a;
  if(min(lap.x,lap.y)<-max(t,.26)&&en>.1){c=c*.2+vec3(.035,.02,.06);}
@@ -150,7 +150,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),s=textureSize(uC,0)-1;vec3 c=texelFet
  c+=uGl*(1.-uNight)*vec3(.13,.075,.05)*smoothstep(.2,1.25,uv.x*.45+uv.y);vec2 v=uv-.5;c*=1.-dot(v,v)*.34;
  o=vec4(c,1.);}`;
 const BFS=`#version 300 es
-precision highp float;uniform sampler2D uC;uniform vec2 uDir;uniform float uFirst;out vec4 o;
+precision highp float;precision highp sampler2D;uniform sampler2D uC;uniform vec2 uDir;uniform float uFirst;out vec4 o;
 void main(){vec2 s=vec2(textureSize(uC,0));vec3 a=vec3(0.);if(uFirst>.5){vec2 uv=gl_FragCoord.xy*uDir;vec2 e=1./s;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++){vec4 t=texture(uC,uv+vec2(i,j)*e*1.4);a+=t.rgb*t.a;}o=vec4(a/9.*1.5,1.);return;}
  vec2 uv=gl_FragCoord.xy/s;float w[5]=float[5](.227,.194,.121,.054,.016);a=texture(uC,uv).rgb*w[0];for(int i=1;i<5;i++){a+=(texture(uC,uv+uDir*float(i)/s).rgb+texture(uC,uv-uDir*float(i)/s).rgb)*w[i];}o=vec4(a,1.);}`;
 let bprog,buni={},fbB=[],texB=[],BW=0,BH=0;let prog,sprog,pprog,uni={},suni={},puni={};

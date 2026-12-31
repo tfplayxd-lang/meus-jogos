@@ -156,6 +156,7 @@ Não tem etapa de montagem: edite os arquivos de `costa-caju/` e recarregue a p�
 - `life.js`, `rua.js`, `brain.js`: vida na cidade, animais, luz da noite e comportamento das pessoas
 - `praia.js`: ondas, surfistas e gente da praia
 - `inside.js`, `plantas.js`, `casas.js`: interiores, estilos de casa e jogos dentro de casa
+- `golpes.js`: derrubar da moto e polícia que arranca do carro
 - `eventos.js`, `historia.js`, `missoes.js`: eventos raros, cenas e missões
 
 ## Progresso salvo
