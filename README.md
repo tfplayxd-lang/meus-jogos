@@ -1,26 +1,41 @@
-# Brazukas e Capi Fúria
+# Brazukas, Capi Fúria e Treta Mortal
 
-Dois jogos para celular na horizontal, que também funcionam no computador. São feitos em HTML e JavaScript, sem bibliotecas externas.
+Três jogos para celular na horizontal, que também funcionam no computador. São feitos em HTML e JavaScript, sem bibliotecas externas.
 
 | Jogo | O que é | Pasta |
 |---|---|---|
 | Brazukas (antes Vida de Corre) | Mundo aberto 3D visto de cima, com cinco ilhas ligadas por pontes | `vida-de-corre/` |
 | Capi Fúria | Run and gun em pixel art, com 5 fases e 5 chefes | `capi-furia/` |
+| Treta Mortal | Luta em 2.5D no estilo Mortal Kombat, com 4 lutadores, 3 arenas e fatalities | `treta-mortal/` |
 
 ## Jogar
 
-Abra o `index.html` da pasta do jogo no navegador. O Brazukas precisa de WebGL2.
+Abra o `index.html` da pasta do jogo no navegador. O Brazukas e o Treta Mortal precisam de WebGL2.
 
 Para jogar por um link, ative o GitHub Pages em **Settings > Pages**, com a branch `main` e a pasta `/ (root)`.
 
 ## Alterar o código
 
-O código fica em `src/`. O `index.html` de cada jogo é gerado, então edite os arquivos de `src/` e rode:
+O código fica em `src/`. O `index.html` do Brazukas e do Capi Fúria é gerado, então edite os arquivos de `src/` e rode:
 
 ```bash
 bash vida-de-corre/build.sh
 bash capi-furia/build.sh
 ```
+
+### Treta Mortal
+
+Não tem etapa de montagem: edite os arquivos de `treta-mortal/` e recarregue a página.
+
+- `index.html`: telas, placar e botões
+- `assets.js`: artes dos lutadores e das arenas, embutidas em WebP
+- `engine.js`: gráficos em WebGL2, luz, efeitos e expressões do rosto
+- `rig.js`: esqueleto dos lutadores
+- `content.js`: poses, golpes, personagens, objetos e arenas
+- `game.js`: regras da luta, poderes, fúria, fatalities e adversário
+- `render.js`: desenho da cena e dos efeitos
+- `audio.js`: sons
+- `main.js`: câmera, controles e menus
 
 ### Brazukas
 
