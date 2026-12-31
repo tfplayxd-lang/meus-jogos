@@ -6,7 +6,7 @@ Três jogos para celular na horizontal, que também funcionam no computador. Sã
 |---|---|---|
 | Brazukas (antes Vida de Corre) | Mundo aberto 3D visto de cima, com cinco ilhas ligadas por pontes | `vida-de-corre/` |
 | Capi Fúria | Run and gun em pixel art, com 5 fases e 5 chefes | `capi-furia/` |
-| Treta Mortal | Luta em 2.5D no estilo Mortal Kombat, com 4 lutadores, 3 arenas e fatalities | `treta-mortal/` |
+| Treta Mortal | Luta em 3D no estilo Mortal Kombat, com 4 lutadores, 6 arenas e fatalities | `treta-mortal/` |
 
 ## Jogar
 
@@ -30,7 +30,8 @@ Não tem etapa de montagem: edite os arquivos de `treta-mortal/` e recarregue a 
 - `index.html`: telas, placar e botões
 - `assets.js`: artes dos lutadores e das arenas, embutidas em WebP
 - `engine.js`: gráficos em WebGL2, luz, efeitos e expressões do rosto
-- `rig.js`: esqueleto dos lutadores
+- `body.js`: medidas do corpo e punhos em 3D
+- `rig.js`: esqueleto, corpo e tecido dos lutadores
 - `content.js`: poses, golpes, personagens, objetos e arenas
 - `game.js`: regras da luta, poderes, fúria, fatalities e adversário
 - `render.js`: desenho da cena e dos efeitos

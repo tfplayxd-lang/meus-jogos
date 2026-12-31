@@ -2,7 +2,7 @@
 // ───────── Objetos desenhados em canvas, poses, golpes, lutadores e arenas ─────────
 const GEN={};let genCv;
 function buildGen(){
-  const S=1024,c=genCv=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');let x=0,y=0,rh=0;
+  const S=2048,c=genCv=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');let x=0,y=0,rh=0;
   const seed=(s=>()=>(s=s*16807%2147483647)/2147483647)(77);const R=(a,b)=>a+seed()*(b-a);
   const reg=(n,w,h,fn)=>{if(x+w+4>S){x=0;y+=rh+4;rh=0}g.save();g.translate(x,y);g.beginPath();g.rect(0,0,w,h);g.clip();fn(g,w,h);g.restore();GEN[n]=[x/S,y/S,(x+w)/S,(y+h)/S,w,h];x+=w+4;rh=Math.max(rh,h)};
   const noise=(w,h,a,n=900)=>{for(let i=0;i<n;i++){g.fillStyle=seed()<.5?`rgba(0,0,0,${a*seed()})`:`rgba(255,240,210,${a*.6*seed()})`;g.fillRect(R(0,w),R(0,h),R(1,5),R(1,3))}};
@@ -32,7 +32,8 @@ function buildGen(){
   reg('white',12,12,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h)});reg('noise',124,124,(g,w,h)=>{g.fillStyle='#c4c0ba';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){const v=R(60,250)|0;g.fillStyle=`rgba(${v},${v},${v},.22)`;g.fillRect(R(0,w),R(0,h),R(1,9),R(1,3))}});
   reg('leaf',60,60,(g,w,h)=>{g.translate(30,34);g.fillStyle='#4f9a34';for(let i=0;i<5;i++){g.save();g.rotate((i-2)*.62);g.beginPath();g.moveTo(0,2);g.quadraticCurveTo(-7,-14,0,-29+Math.abs(i-2)*5);g.quadraticCurveTo(7,-14,0,2);g.fill();g.strokeStyle='#a5d878';g.lineWidth=1;g.beginPath();g.moveTo(0,0);g.lineTo(0,-22);g.stroke();g.restore()}g.strokeStyle='#4f9a34';g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(2,20);g.stroke()});
   const neon=(n,t,col,w=300)=>reg(n,w,88,(g,w,h)=>{g.font='700 62px Teko,Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';let z=62;while(g.measureText(t).width>w-34&&z>20)g.font=`700 ${--z}px Teko,Impact,sans-serif`;g.lineJoin='round';g.shadowColor=col;g.shadowBlur=18;g.strokeStyle=col;g.lineWidth=5;g.strokeText(t,w/2,48);g.strokeText(t,w/2,48);g.shadowBlur=4;g.strokeStyle='#fff';g.lineWidth=1.6;g.strokeText(t,w/2,48)});
-  neon('n1','BAR DO MAICON','#ff4a2a',340);neon('n2','DOJO GUINHOX','#2fd6ff',330);neon('n3','ESPETO DO GORDO','#ffb02a',360);
+  reg('w_metro',252,252,(g,w,h)=>{bricks(w,h,['#8f9b96','#a3aca4','#7c8a86','#b0b6ac','#5f6e6b'],36,18,'#3a4442');g.fillStyle='rgba(20,110,140,.75)';g.fillRect(0,126,w,18)});reg('w_lua',252,252,(g,w,h)=>{bricks(w,h,['#4b566c','#3f4a60','#57637a','#465169'],84,42,'#1c2333')});reg('w_vulcao',252,252,(g,w,h)=>{bricks(w,h,['#2c2222','#3a2a27','#241c1e','#40302b'],63,42,'#5a1c08')});
+  neon('n4','ESTAÇÃO TRETA','#ffd23a',340);neon('n1','BAR DO MAICON','#ff4a2a',340);neon('n2','DOJO GUINHOX','#2fd6ff',330);neon('n3','ESPETO DO GORDO','#ffb02a',360);
   G.gen=tex(c);
   // máscara de danos: R sangue, G sujeira, B rasgos
   const d=document.createElement('canvas');d.width=d.height=512;const e=d.getContext('2d');const im=e.createImageData(512,512);
@@ -70,9 +71,9 @@ const A={
  toss:[K(.1,{lean:-.3,lx:-.1,ly:1.05,rx:0,ry:1.05,lb:.2,rb:-.2,hx:-.1}),K(.2,{lean:.5,lx:1.05,ly:.1,rx:.95,ry:.2,lb:0,rb:-.1,hx:.3,fx:.2,tw:-.3},'o'),K(.5)],
  grab:[K(.08,{lx:.4,ly:.2,lb:-1,rx:.5,ry:.3,rb:-1}),K(.15,{lx:1.1,ly:.1,lb:-.1,rx:1.05,ry:.2,rb:-.1,lean:.3,hx:.22,fx:.16},'o'),K(.26,{lx:1.05,ly:.1,lb:-.1,rx:1,ry:.2,rb:-.1,lean:.28,hx:.2,fx:.16}),K(.44)],
  lift:[K(.12,{lx:.95,ly:.1,rx:.9,ry:.2,lb:-.2,rb:-.2,lean:.25,hy:-.2}),K(.34,{lx:.25,ly:1.05,rx:.1,ry:1.08,lb:.2,rb:-.2,lean:-.12,hy:.04}),K(.46,{lx:.05,ly:1.08,rx:-.05,ry:1.08,lb:.2,rb:-.2,lean:-.22,hy:.04}),K(.58,{lx:.9,ly:-.5,rx:.8,ry:-.45,lb:-.1,rb:-.1,lean:.7,hy:-.25,hx:.15},'o'),K(.8,{lean:.4,hy:-.15}),K(1)],
- hitH:[K(.04,{lean:-.42,head:-.55,chest:-.12,hx:-.12,rx:.35,ry:-.3,rb:1,lx:-.5,ly:-.35},'o'),K(.16,{lean:-.36,head:-.4,hx:-.14,gx:-.1,rx:.3,ry:-.4,lx:-.45,ly:-.45}),K(.4)],
- hitB:[K(.04,{lean:.62,head:.35,hx:-.16,hy:-.1,rx:.5,ry:-.35,rb:-1,lx:.6,ly:-.4,lb:-1},'o'),K(.18,{lean:.55,head:.25,hx:-.18,hy:-.1,rx:.4,ry:-.5,lx:.45,ly:-.5}),K(.42)],
- hitS:[K(.04,{lean:-.2,head:-.35,tw:.9,chest:.1,hx:-.08,rx:-.4,ry:-.4,lx:.4,ly:-.4},'o'),K(.18,{lean:-.12,head:.25,tw:.6,hx:-.1,rx:-.2,ry:-.6,lx:.2,ly:-.6}),K(.4)],
+ hitH:[K(.04,{lean:-.4,head:-.5,chest:-.14,tw:-.5,hx:-.12,gx:-.12,gy:.03,rx:.35,ry:-.3,rb:1,lx:-.5,ly:-.35},'o'),K(.16,{lean:-.36,head:-.4,hx:-.14,gx:-.1,rx:.3,ry:-.4,lx:-.45,ly:-.45}),K(.4)],
+ hitB:[K(.04,{lean:.62,head:.35,hx:-.2,hy:-.14,gx:-.14,fx:-.1,rx:.5,ry:-.35,rb:-1,lx:.6,ly:-.4,lb:-1},'o'),K(.18,{lean:.55,head:.25,hx:-.18,hy:-.1,rx:.4,ry:-.5,lx:.45,ly:-.5}),K(.42)],
+ hitS:[K(.04,{lean:-.2,head:-.3,tw:1.1,hy:-.05,fx:-.12,chest:.1,hx:-.08,rx:-.4,ry:-.4,lx:.4,ly:-.4},'o'),K(.18,{lean:-.12,head:.25,tw:.6,hx:-.1,rx:-.2,ry:-.6,lx:.2,ly:-.6}),K(.4)],
  blockhit:[K(.04,{...guard,lean:-.22,hx:-.1,hy:-.08},'o'),K(.22,{...guard,lean:-.05,hy:-.06})],
  dizzy:[K(.5,{lean:.22,head:.35,hy:-.12,rx:.1,ry:-.85,lx:-.1,ly:-.85,hx:.08}),K(1,{lean:.02,head:-.1,hy:-.08,rx:0,ry:-.88,lx:-.2,ly:-.85,hx:-.08}),K(1.5,{lean:.2,head:.3,hy:-.12,rx:.1,ry:-.85,lx:-.1,ly:-.85,hx:.05})],
  win:[K(.3,{lx:.1,ly:1.12,lb:.2,rx:-.25,ry:-.5,rb:1,lean:-.14,head:-.15,tw:-.3},'o'),K(.6,{lx:.12,ly:1.05,lb:.4,rx:-.25,ry:-.5,rb:1,lean:-.1,head:-.1,tw:-.3}),K(.9,{lx:.1,ly:1.14,lb:.2,rx:-.25,ry:-.5,rb:1,lean:-.14,head:-.15,tw:-.3})],
@@ -84,6 +85,10 @@ const A={
  iU:[K(.4,{lx:.5,ly:.0,lz:.3,rx:.1,ry:-.7,head:.15}),K(.9,{lx:.55,ly:.25,lz:.3,rx:.45,ry:.1,head:.1}),K(1.2,{lx:-.35,ly:.8,lz:.35,rx:.1,ry:-.7,head:-.1,tw:-.3},'o'),K(1.9,{lx:-.35,ly:.83,lz:.35,rx:.1,ry:-.7,head:-.1,tw:-.3}),K(2.15,{lx:.95,ly:.05,rx:-.2,ry:-.4,tw:-.7,lean:.18,hx:.1},'o'),K(2.6,{lx:.95,ly:.05,rx:-.2,ry:-.4,tw:-.7,lean:.16,hx:.1}),K(3)],
  iN:[K(.4,{lx:.32,ly:-.05,lz:.12,rx:.34,ry:-.02,rz:.06,head:.22,hy:-.02}),K(1.1,{lx:.32,ly:-.05,lz:.12,rx:.34,ry:-.02,rz:.06,head:.25,hy:-.03}),K(1.3,{lx:-.3,ly:.9,rx:.8,ry:.1,lean:-.12,tw:.5,head:-.05},'o'),K(1.55,{lx:1,ly:-.4,lean:.32,tw:-1,hx:.2,fx:.2,hy:-.12},'o'),K(2.1,{lx:.95,ly:-.45,lean:.3,tw:-.9,hx:.2,fx:.2,hy:-.12}),K(2.5,{lx:.9,ly:.25,rx:.2,ry:-.4,lean:.05,tw:-.4}),K(3)],
  iR:[K(.4,{lx:.36,ly:.08,lz:.2,lean:-.04,rx:.05,ry:-.8}),K(1.2,{lx:.35,ly:.12,lz:.2,lean:-.1,head:-.12,rx:.05,ry:-.8}),K(1.45,{lx:.1,ly:.15,lz:.35,lean:.14,head:.05,rx:.05,ry:-.8}),K(2.1,{lx:.1,ly:.15,lz:.35,lean:.1,head:0,rx:.05,ry:-.8}),K(2.4,{lx:.3,ly:.4,lz:.3,rx:.9,ry:.1,tw:.4},'o'),K(3)],
+ fkick:[K(.1,{hy:-.22,lean:.3,fk:.6,kx:.3,ky:-.6,rx:-.3,ry:.1,lx:.3,ly:.2}),K(.2,{fk:1,kx:1.08,ky:.12,fb:0,gk:1,jx:-.35,jy:-.62,gb:1,lean:-.6,hy:.34,hx:.15,rx:-.4,ry:.3,lx:.35,ly:.35},'o'),K(.46,{fk:1,kx:1.06,ky:.08,fb:0,gk:1,jx:-.35,jy:-.62,gb:1,lean:-.58,hy:.3,hx:.15,rx:-.4,ry:.3,lx:.35,ly:.35}),K(.58,{hy:-.3,lean:.25}),K(.8)],
+ iai:[K(.12,{hy:-.3,lean:.45,lx:-.35,ly:-.35,lb:-1,rx:.2,ry:-.3,tw:.9,fx:.2,gx:-.15}),K(.2,{hy:-.3,lean:.5,lx:1.1,ly:.15,lb:0,tw:-1,rx:-.4,ry:-.3,fx:.35,gx:-.2},'o'),K(.75,{hy:-.28,lean:.46,lx:1.08,ly:.1,lb:0,tw:-1,rx:-.4,ry:-.3,fx:.35,gx:-.2}),K(1)],
+ pipehit:[K(.14,{lx:.05,ly:1.05,lb:.5,tw:.5,lean:-.25,hx:-.06,rx:.5,ry:.2}),K(.24,{lx:.95,ly:-.35,lb:0,tw:-.9,lean:.5,hx:.32,hy:-.14,fx:.3,rx:-.3,ry:-.2},'o'),K(.42,{lx:.85,ly:-.5,lb:0,tw:-.9,lean:.5,hx:.32,hy:-.16,fx:.3,rx:-.3,ry:-.2}),K(.66)],
+ shoo:[K(.1,{lx:-.3,ly:.35,lb:-1,tw:.7,lean:-.15}),K(.18,{lx:1.05,ly:.15,lb:0,tw:-.8,lean:.25,hx:.15,fx:.12,rx:.2,ry:.3},'o'),K(.34,{lx:.9,ly:-.1,lb:0,tw:-.7,lean:.22,hx:.15,fx:.12,rx:.2,ry:.3}),K(.5)],
  dash:[K(.06,{lean:.45,hy:-.12,fx:.25,gx:-.1,gy:.12,hx:.1,...guard},'o'),K(.24,{lean:.4,hy:-.1,fx:.2,gx:-.05,hx:.1,...guard}),K(.34)],
  back:[K(.06,{lean:-.3,hy:-.08,gx:-.2,fx:-.05,fy:.1,...guard},'o'),K(.22,{lean:-.2,gx:-.15,...guard}),K(.32)]
 };
@@ -100,19 +105,20 @@ const MV={
 };
 const CH={
  gordox:{name:'GORDOX',sub:'Punho de brasa',spd:2.5,pow:1.06,col:[1,.42,.1],hex:'#ff7a2a',limb:.0,head:'50% 13%',
-  sp:{n:['Bola de fogo','fireball'],f:['Investida em chamas','firerush'],d:['Vulcão','volcano'],u:['Gancho infernal','firerise'],b:['Bafo do dragão','firebreath'],a:['Meteoro','meteor']},intro:['iG','Hoje tem churrasco. E a carne é você.'],fat:'CINZAS',fury:'DRAGÃO DE BRASA',win:'Tá passado. Quem é o próximo?'},
+  sp:{n:['Bola de fogo','fireball'],f:['Investida em chamas','firerush'],d:['Vulcão','volcano'],u:['Gancho infernal','firerise'],b:['Bafo do dragão','firebreath'],a:['Meteoro','meteor'],g:['Muralha de fogo','firewall'],r:['Voadora flamejante','fkick']},intro:['iG','Hoje tem churrasco. E a carne é você.'],fat:'CINZAS',fury:'DRAGÃO DE BRASA',win:'Tá passado. Quem é o próximo?'},
  myco:{name:'MYCOVICS',sub:'Braço biônico',spd:2.35,pow:1.12,col:[1,.5,.18],hex:'#5fd0ff',head:'55% 11%',
-  sp:{n:['Canhão de plasma','plasma'],f:['Arpão magnético','tether'],d:['Terremoto','quake'],u:['Sobrecarga','surge'],b:['Raio globular','orb'],a:['Martelo do trovão','thunder']},intro:['iU','Braço carregado. Cem por cento.'],fat:'CURTO-CIRCUITO',fury:'TEMPESTADE BIÔNICA',win:'Sistema em 100%. Você, nem tanto.'},
+  sp:{n:['Canhão de plasma','plasma'],f:['Arpão magnético','tether'],d:['Terremoto','quake'],u:['Sobrecarga','surge'],b:['Raio globular','orb'],a:['Martelo do trovão','thunder'],g:['Pulso EMP','emp'],r:['Soco foguete','rocket']},intro:['iU','Braço carregado. Cem por cento.'],fat:'CURTO-CIRCUITO',fury:'TEMPESTADE BIÔNICA',win:'Sistema em 100%. Você, nem tanto.'},
  guin:{name:'GUINHOX',sub:'Samurai da quebrada',spd:2.85,pow:.96,col:[.55,1,.85],hex:'#7dffd8',head:'52% 11%',
-  sp:{n:['Onda cortante','wave'],f:['Passo do vento','blink'],d:['Contra-golpe','parry'],u:['Tornado','tornado'],b:['Clones de vento','clones'],a:['Lâmina cadente','divecut']},intro:['iN','Primeiro o respeito. Depois a surra.'],fat:'MIL CORTES FINAIS',fury:'MIL CORTES',win:'Quem tem disciplina não apanha.'},
+  sp:{n:['Onda cortante','wave'],f:['Passo do vento','blink'],d:['Contra-golpe','parry'],u:['Tornado','tornado'],b:['Clones de vento','clones'],a:['Lâmina cadente','divecut'],g:['Shurikens de vento','shur'],r:['Corte relâmpago','iai']},intro:['iN','Primeiro o respeito. Depois a surra.'],fat:'MIL CORTES FINAIS',fury:'MIL CORTES',win:'Quem tem disciplina não apanha.'},
  rosca:{name:'ROSCA MAN',sub:'Mestre da fumaça',spd:2.3,pow:1.1,col:[.5,.95,.35],hex:'#a8e06a',head:'46% 14%',
-  sp:{n:['Baforada de fogo','puff'],f:['Super soco','superp'],b:['Cortina de fumaça','smokep'],d:['Ervas explosivas','herbs'],u:['Gancho da neblina','smokerise'],a:['Chuva de ervas','herbrain']},intro:['iR','Calma... deixa eu só dar mais uma baforada.'],fat:'ÚLTIMA BAFORADA',fury:'DRAGÃO DE FUMAÇA',win:'Virou fumaça.'}
+  sp:{n:['Baforada de fogo','puff'],f:['Super soco','superp'],b:['Cortina de fumaça','smokep'],d:['Ervas explosivas','herbs'],u:['Gancho da neblina','smokerise'],a:['Chuva de ervas','herbrain'],g:['Serpente de fumaça','snake'],r:['Cachimbada','pipehit']},intro:['iR','Calma... deixa eu só dar mais uma baforada.'],fat:'ÚLTIMA BAFORADA',fury:'DRAGÃO DE FUMAÇA',win:'Virou fumaça.'}
 };
 // objetos: t textura (art = recorte da sua arte, gen = desenhado), tamanho em metros, th dá para levantar
 const PT={
  pillar:{art:'pillar',w:.86,h:3.05,hp:3,deb:[.55,.5,.44],big:1},brazier:{art:'brazier',w:.78,h:.66,hp:1,fire:1,deb:[.4,.22,.12],th:1},barrel:{art:'barrel',w:.5,h:.98,hp:1,deb:[.4,.5,.6],th:1,metal:1},
  redbarrel:{art:'barrel',w:.5,h:.98,hp:1,deb:[.8,.25,.12],tint:[1.7,.5,.32],boom:1,th:1,metal:1},tire:{art:'tire',w:.72,h:.76,hp:2,deb:[.12,.12,.13],th:1},tires:{art:'tireflat',w:.86,h:.4,hp:1,deb:[.12,.12,.13],th:1},
  pipe:{art:'pipe',w:1.1,h:1.36,hp:2,deb:[.35,.4,.45],steam:1,metal:1},ac:{art:'ac',w:.5,h:.46,hp:1,deb:[.7,.7,.68],th:1,metal:1},
+ bould:{gen:'rock',w:.95,h:.78,hp:2,deb:[.2,.15,.14],th:1},torolamp:{gen:'lantern',w:.5,h:1.5,hp:1,deb:[.5,.52,.56]},
  crate:{gen:'crate',w:.72,h:.72,hp:1,deb:[.55,.38,.2],th:1},vase:{gen:'vase',w:.52,h:.8,hp:1,deb:[.62,.2,.14],th:1},gong:{gen:'gong',w:1.2,h:1.36,hp:2,deb:[.75,.55,.2],metal:1},lantern:{gen:'lantern',w:.44,h:.6,hp:1,deb:[.8,.2,.1],hang:1,light:[1,.45,.15]},
  chair:{gen:'chair',w:.6,h:.78,hp:1,deb:[.9,.92,.94],th:1},tv:{gen:'tv',w:.72,h:.58,hp:1,deb:[.3,.4,.4],th:1,spark:1},cooler:{gen:'cooler',w:.7,h:.48,hp:1,deb:[.92,.96,.97],th:1},grill:{gen:'grill',w:.92,h:.86,hp:1,deb:[.25,.2,.18],fire:1,metal:1},
  dumpster:{gen:'dumpster',w:1.8,h:1.16,hp:3,deb:[.18,.32,.27],metal:1},phone:{gen:'phone',w:.8,h:1.6,hp:2,deb:[.2,.4,.8],spark:1},stick:{gen:'stick',w:1.5,h:.11,hp:1,deb:[.7,.55,.25],th:1,weapon:1},pipew:{gen:'pipew',w:1.35,h:.1,hp:1,deb:[.6,.65,.7],th:1,weapon:1,metal:1}
@@ -124,6 +130,15 @@ const ST={
  alley:{name:'Beco do Neon',ph:785,amb:[.84,.88,.98],tint:[.98,1,1.05],floor:[.9,.95,1.08],wall:'w_alley',wc:[.9,.86,.95],rain:1,wet:.34,fog:[.35,.4,.5,.12],glow:[.3,.7,1],
   lights:[[-4,2.4,-1.5,4,1,.3,.18],[2,2.6,-1.5,4,.2,.75,1],[7,2.4,-1.5,4,1,.6,.15]],signs:[['n1',-4.3,3.05],['n2',2.2,3.25],['n3',8.6,3]],
   props:[['barrel',-5.8,-.7],['redbarrel',-3.2,-.65],['pipe',4.6,-1.4],['dumpster',-1.2,-1.9],['crate',1,-1],['crate',1.55,-.7],['phone',3,-1.9],['redbarrel',6.2,-.6],['tire',-4.6,-.5],['ac',2.4,-.6],['barrel',5.4,.8],['crate',-2.4,.8],['pipew',-.5,-.35],['barrel',-8.6,-.7],['redbarrel',8.8,-.6],['dumpster',9.8,-1.7],['crate',-9.6,-.6],['tires',7.9,-.5]]},
+ lua:{name:'Santuário da Lua',ph:770,amb:[.9,.93,1],tint:[1,1,1.03],floor:[.8,.86,1],wall:'w_lua',wc:[.75,.85,1.05],petals:1,wet:.2,fog:[.42,.5,.66,.13],glow:[1,.5,.18],
+  lights:[[-7,1.4,-2.2,3.6],[-1.6,1.4,-2.4,3.4],[4,1.4,-2.2,3.6],[9,1.4,-2.2,3.4]],
+  props:[['torolamp',-4.6,-1.3],['torolamp',4.6,-1.3],['torolamp',0,-2.2],['gong',-2.1,-1.8],['vase',-3.2,-.6],['vase',3.4,-.6],['bould',2,-1.4],['crate',-6.2,-.6],['crate',6.1,-.6],['stick',.5,-.35],['bould',-5.6,.85],['vase',5.7,.8],['torolamp',-8.8,-1.2],['torolamp',8.8,-1.2],['bould',9.6,.6],['crate',-9.7,-.5]]},
+ metro:{name:'Estação Treta',ph:770,amb:[.88,.94,.94],tint:[1,1.01,1],floor:[.9,.95,.95],wall:'w_metro',wc:[.8,.88,.86],train:1,wet:.25,fog:[.3,.36,.36,.08],glow:[.75,.95,1],
+  lights:[[-6,3.4,-1.2,4.4,.8,.95,.95],[0,3.4,-1.2,4.4,.8,.95,.95],[6,3.4,-1.2,4.4,.8,.95,.95]],signs:[['n4',.6,3.35]],
+  props:[['barrel',-5.6,-.8],['redbarrel',-3.1,-.7],['phone',-1.4,-1.9],['dumpster',3.6,-1.9],['crate',1.5,-1],['ac',2.3,-.6],['pipe',5.6,-1.4],['tire',4.7,-.6],['pipew',.3,-.35],['redbarrel',6.4,-.6],['crate',-4.4,.85],['cooler',5.2,.85],['tv',-6.4,-.6],['barrel',-8.8,-.7],['redbarrel',8.6,-.7],['crate',9.5,-.6],['chair',-2.4,-.55]]},
+ vulcao:{name:'Boca do Vulcão',ph:770,amb:[.95,.85,.8],tint:[1.03,1,.97],floor:[1,.95,.92],wall:'w_vulcao',wc:[1,.85,.8],ember:1,lavaf:1,fog:[.4,.16,.08,.13],glow:[1,.34,.07],
+  lights:[[-5,.5,-2.8,4.2],[1,.5,-3,4.2],[7,.5,-2.8,4.2]],
+  props:[['bould',-5.3,-1.1],['bould',5.2,-1.1],['bould',-.6,-1.9],['brazier',-3.4,-.9],['brazier',3.6,-.9],['pillar',-6.4,-1.7],['pillar',6.5,-1.7],['bould',2,-1],['bould',-2.1,-.6],['redbarrel',4.4,-.55],['stick',.4,-.35],['bould',-4.4,.85],['bould',6,.8],['brazier',-8.8,-.8],['brazier',8.7,-.8],['bould',9.8,.4],['bould',-9.8,-.4]]},
  favela:{name:'Laje do Morro',ph:722,amb:[.98,.95,.91],tint:[1,.985,.95],floor:[.8,.78,.75],wall:'w_favela',wc:[1.05,1,.95],dust:1,fog:[1,.9,.7,.07],glow:[.5,.26,.08],bloom:.3,
   lights:[[3.3,1.2,-1,2.4]],
   props:[['grill',3.2,-1.05],['cooler',2.2,-.6],['chair',4.3,-.55],['chair',-1.5,-.6],['tv',-2.6,-.7],['tire',-4,-.55],['tires',-5,-.6],['redbarrel',5.6,-.65],['barrel',-6.2,-.7],['crate',.9,-1.1],['crate',1.35,-.8],['ac',-3.3,-.5],['chair',6.4,.75],['tire',-5.8,.8],['stick',-.3,-.35],['redbarrel',-8.7,-.6],['cooler',8.3,-.5],['tv',9.3,-.7],['crate',-9.7,-.6],['tires',9.9,.7]]}
