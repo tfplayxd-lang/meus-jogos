@@ -105,7 +105,7 @@ function copFoot(p,d,dt){if(IN&&!p.inn&&d<90&&!HST){if(!IN.viu&&!IN.al||!CER){bu
  if(!p.said&&d<17){p.said=1;fala(p,pick(['Parado! Mãos na cabeça!','Polícia! Não se mexa!','Larga a arma, agora!','Deita no chão!']),2.4)}
  if(mao9&&d<20&&visao(p.x,p.z,P.x,P.z)){p.cv=null;p.gun=1;p.a+=angd(p.a,atan2(P.z-p.z,P.x-p.x))*min(1,dt*9);if(d>8.5)go(p,P.x,P.z,4,dt);else p.v=0;if(!(LEI.gr>T)){LEI.gr=T+3.2;fala(p,pick(['Larga a arma! Agora!','Abaixa essa arma, ninguém precisa se machucar!','Última vez: arma no chão!']),2.4)}return}
  if(!arm&&miraR(p,d,dt))return;const slow=!P.car||abs(P.car.f||0)<3,cap=slow&&(!arm||d<3.2&&!AMI(P.w)||p.id%3==0&&!AMI(P.w));if(cap){p.gun=arm;p.cv=null;if(d>1.15)go(p,P.x,P.z,p.hit?3.4:6.4,dt);else p.v=0;return}
- if(!arm){p.gun=0;if(d>9)go(p,P.x,P.z,p.hit?3.2:6.2,dt);else p.v=0;return}luta(p,P,dt,p.al_??={...(p.rif?TAG.rif:TAG.cop),al:aliP})}
+ if(!arm){p.gun=0;if(d>9){const f7=flanco7(p,d);go(p,f7[0],f7[1],p.hit?3.2:6.2,dt)}else p.v=0;return}luta(p,P,dt,p.al_??={...(p.rif?TAG.rif:TAG.cop),al:aliP})}
 function pisca(c,o){return o}
 // ===== TRANSITO: ponto de onibus, taxi, blitz e seta =====
 const BLZ={on:0};
