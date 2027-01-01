@@ -30,7 +30,7 @@ const zoneAt=(x,z)=>{let b=1e9,r=0;ZN.forEach((q,i)=>{const d=hyp(x-q[1],z-q[2])
 const plats=[],PC=20,pHash=new Map(),pk=(x,z)=>floor(x/PC)*1000+floor(z/PC);
 function addPlat(x,z,yaw,hx,hz,h0,h1,o={}){const p={x,z,c:cos(yaw),s:sin(yaw),yaw,hx,hz,h0,h1,...o};plats.push(p);const r=hyp(hx,hz);for(let i=floor((x-r)/PC);i<=floor((x+r)/PC);i++)for(let j=floor((z-r)/PC);j<=floor((z+r)/PC);j++){const k=i*1000+j;(pHash.get(k)||pHash.set(k,[]).get(k)).push(p)}return p}
 let lastTy=0;
-function groundH(x,z,y=99){if(x>3000){lastTy=3;if(INN.agua&&INN.agua(x,z)){lastTy=0;return-2.1}return 0}const t=lastTy=tyAt(x,z);let h=t===5||t===7?.05:t===4?.12:t===6?.16:t===3?.05:t===8?.05+.035*sin(x*1.1)*sin(z*1.3):0;
+function groundH(x,z,y=99){if(x>3000){lastTy=3;if(INN.agua&&INN.agua(x,z)){lastTy=0;return-2.1}if(INN.raso&&INN.raso(x,z))return-.34;return 0}const t=lastTy=tyAt(x,z);let h=t===5||t===7?.05:t===4?.12:t===6?.16:t===3?.05:t===8?.05+.035*sin(x*1.1)*sin(z*1.3):0;
  if(t===2)h=.03+.05*sin(x*.9)*sin(z*.8)+terr(x,z);else if(t<2){const d=shoreD(x,z);h=slopeH(d)+terr(x,z);if(d>0)h+=.07*sin(x*.45+z*.2)*sin(z*.5)*min(1,d/8)}
  const l=pHash.get(pk(x,z));if(l)for(const p of l){const dx=x-p.x,dz=z-p.z,a=dx*p.c-dz*p.s,b=dx*p.s+dz*p.c;if(abs(a)<p.hx&&abs(b)<p.hz){let q;if(p.bump)q=.05+p.h1*sqrt(max(0,1-(b/p.hz)**2));else q=lerp(p.h0,p.h1,(b/p.hz+1)/2);if(q<y+.55&&(q>h||p.pit)){h=q;if(!p.bump)lastTy=t<2?3:t}}}
  return h}

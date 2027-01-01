@@ -30,7 +30,7 @@ function lookDir(e,d,up=[0,1,0]){let z=[-d[0],-d[1],-d[2]],l=1/hyp(...z);z=z.map
  return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]}
 function mul4(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
 // ───────── materiais
-const PLAIN=0,PAINT=1,PAINT2=2,LEAF=3,CORR=4,SIDING=5,WINDOW=6,SIGN=7,HEAD=8,TAIL=9,WATER=10,GRASS=11,SHINGLE=12,BRICK=13,WOOD=14,CGLASS=15,WIRE=16,ASPH=17,FLOWER=18,PALM=19,CHAIN=20,PUFF=21,SAND=22,CONT=23,NEON=24,SIREN=25,GARAGE=26,STUCCO=27,BARK=28,GLOW=29,TILE_=30,ONDA=31,SLAB=32,PAPEL=33,ONDAM=34,ESPU=35,FEIXE=36,XADR=37,PARQ=38,TAPT=39,AZUL=40;
+const PLAIN=0,PAINT=1,PAINT2=2,LEAF=3,CORR=4,SIDING=5,WINDOW=6,SIGN=7,HEAD=8,TAIL=9,WATER=10,GRASS=11,SHINGLE=12,BRICK=13,WOOD=14,CGLASS=15,WIRE=16,ASPH=17,FLOWER=18,PALM=19,CHAIN=20,PUFF=21,SAND=22,CONT=23,NEON=24,SIREN=25,GARAGE=26,STUCCO=27,BARK=28,GLOW=29,TILE_=30,ONDA=31,SLAB=32,PAPEL=33,ONDAM=34,ESPU=35,FEIXE=36,XADR=37,PARQ=38,TAPT=39,AZUL=40,FOGO=41,FUMO=42;
 const cv=document.getElementById('gl');
 const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
 const VS=`#version 300 es
@@ -42,7 +42,7 @@ out vec3 vW,vN;out vec4 vS;out vec2 vU;out vec4 vK;flat out vec3 vC;flat out ive
 void main(){int m=int(aC.a*255.+.5);int fl=int(iB.a*255.+.5);vec4 p=vec4(aP,1.);vec3 w=vec3(dot(i0,p),dot(i1,p),dot(i2,p));
  if(m==19||m==3||m==18){float s=sin(uT*1.6+w.x*.35+w.z*.3)*.035*max(aP.y-2.,0.)*.5;w.x+=s;w.z+=s*.6;}
  vN=vec3(dot(i0.xyz,aN.xyz),dot(i1.xyz,aN.xyz),dot(i2.xyz,aN.xyz));
- vC=(m==1||m==21)?iA.rgb:m==2?iB.rgb:aC.rgb;vA=iA.a;vM=ivec2(m,fl);vU=aU;vW=w;
+ vC=(m==1||m==21||m==41||m==42)?iA.rgb:m==2?iB.rgb:aC.rgb;vA=iA.a;vM=ivec2(m,fl);vU=aU;vW=w;
  gl_Position=uVP*vec4(w,1.);vK=gl_Position;vS=uSVP*vec4(w+normalize(vN+1e-5)*.11,1.);}`;
 const FS=`#version 300 es
 precision highp float;precision highp sampler2D;precision highp int;precision highp sampler2DShadow;
@@ -92,6 +92,8 @@ void main(){int m=vM.x,fl=vM.y;vec3 n=normalize(vN),c=vC;float edge=1.;bool leaf
  else if(m==8){glow=(fl&1)!=0?1.:0.;c=(fl&1)!=0?vec3(1.,.97,.75):vec3(.93,.92,.86);}
  else if(m==9){glow=(fl&2)!=0?1.:(fl&1)!=0?.6:0.;c=(fl&2)!=0?vec3(1.,.2,.15):vec3(.72,.13,.13);}
  else if(m==25){bool on=(fl&8)!=0;float s=step(.5,fract(uT*2.4+c.r*.5));c=on?c*(.55+s*.9):c*.8;glow=on?s:0.;}
+ else if(m==41){edge=0.;glow=1.;float fc=abs(dot(n,normalize(uCam-vW)));float q=ns(vec2(vW.x*1.1+vW.y*.7,vW.z*1.1-vW.y*.9)+uT*vec2(1.6,-2.4));c=mix(c*vec3(.98,.5,.2),c,smoothstep(.25,.75,fc+(q-.5)*.7));if(q>.72)c=mix(c,vec3(1.,.97,.75),.55);}
+ else if(m==42){edge=0.;float q=ns(vec2(vW.x*.9+vW.y*.6,vW.z*.9-vW.y*.5)+uT*.3);c*=q>.55?1.1:.94;}
  else if(m==29){glow=uNight>.3?1.:0.;}
  if(burnt&&m!=21){c=vec3(.135,.12,.15)*(.85+.4*h2(floor(vU*4.)));glow=0.;}
  if(m==10){float d=vU.x;vec2 p=vW.xz;float w=ns(p*.16+uT*.12)+.5*ns(p*vec2(.5,.3)-uT*.2);
@@ -125,7 +127,7 @@ void main(){int m=vM.x,fl=vM.y;vec3 n=normalize(vN),c=vC;float edge=1.;bool leaf
  if(glow>0.)c=mix(c,base*1.08,glow*(m==6||m==29||m==7?uNight:1.));
 c+=uWx.w*vec3(.3,.33,.42);
  if(uWx.y>.01){float d=length(vW.xz-uVw)+(ns(vW.xz*.05+uT*.05)-.5)*16.;c=mix(c,uFogC*max(uAmb,vec3(.35)),uWx.y*(.16+.8*smoothstep(3.,27.,d)));}
- oC=vec4(c,uTr>.5?vA:clamp(glow*(m==10?1.:m==8||m==9||m==25?.95:m==24?.75:uNight*.62),0.,1.));oN=vec4(n*.5+.5,edge);}`;
+ oC=vec4(c,uTr>.5?vA:clamp(glow*(m==10?1.:m==8||m==9||m==25||m==41?.95:m==24?.75:uNight*.62),0.,1.));oN=vec4(n*.5+.5,edge);}`;
 const SFS=`#version 300 es
 precision highp float;precision highp sampler2D;precision highp int;in vec2 vU;flat in ivec2 vM;in vec3 vW;in vec3 vN;in vec4 vS;in vec4 vK;flat in vec3 vC;flat in float vA;
 void main(){if(vM.x==21||vM.x==10||vM.x==34||vM.x==35)discard;if(vM.x==20){vec2 g=vU*3.2;vec2 a=abs(fract(vec2(g.x+g.y,g.x-g.y))-.5);if(max(a.x,a.y)<.36)discard;}}`;

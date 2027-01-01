@@ -5,7 +5,7 @@ function derrubaMoto(v,f,m,by){const s=seatPos(v),k=1+(m.f||2)*.25,emp=(q,o=0)=>
  HOOK.sfx('hit',[s[0],1,s[2]],1);HOOK.sfx('metal',v.p,.6);shake=max(shake,.24);const cai=()=>{v.on=false;v.ai=null;v.rider=v.garupa=null;v.lean=0;v.caida=true;v.ctl={t:0,b:0,h:0,s:0,p:0};v.v[0]=v.v[0]*.7+f[0]*1.5;v.v[2]=v.v[2]*.7+f[1]*1.5;v.sleep=0};
  const fu=FUGA.find(q=>q.v===v&&!q.fim);if(fu){v.hp=min(v.hp,33);after(120,()=>{cai();for(const p of PEDS)if(p.crim&&p.st==='role'&&hyp(p.x-v.p[0],p.z-v.p[2])<3.2)emp(p)});if(by===pl)HOOK.toast('Derrubou os fugitivos!','win');return}
  const g=GANG.l.find(q=>q.on&&q.v===v),bo=BONDE.some(q=>q.v===v),gp=v.garupa,look=v.rider||v.look||mkLook();let q;
- if(bo||v.rider&&!g&&!v.ai){q=mkBan(s[0],s[2],{look,crim:true,wpn:chance(.5)?'w_pist':null});if(gp){const r=mkBan(s[0]-sin(v.yaw)*.6,s[2]-cos(v.yaw)*.6,{look:gp,crim:true,wpn:v.gw||null});emp(r)}}
+ if(bo||v.rider&&!g&&!v.ai&&!v.entr){q=mkBan(s[0],s[2],{look,crim:true,wpn:chance(.5)?'w_pist':null});if(gp){const r=mkBan(s[0]-sin(v.yaw)*.6,s[2]-cos(v.yaw)*.6,{look:gp,crim:true,wpn:v.gw||null});emp(r)}}
  else{const ifo=v.k==='ifood';q=mkPed(s[0],s[2],{look,gang:ifo||undefined,brv:ifo?1:rr(.2,.9)});v.drv0=q}
  q.yaw=v.yaw;cai();emp(q);if(g){g.on=false;g.p=q;q.keep=true;q.hp=min(q.hp,62)}q.foe=by;if(by===pl){q.memP=T;HOOK.crime('soco',s[0],s[2],q);scare2(q,pl);if(q.gang)gangCall(q);if(chance(.6))after(900,()=>PEDS.includes(q)&&q.st!=='dead'&&say(q,pick(['Minha moto!','Tá maluco?!','Eu tava só passando!','Ai, meu cóccix!'])))}}
 // quem apanha em cima da moto também cai

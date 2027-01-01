@@ -1,0 +1,16 @@
+'use strict';
+// ───────── nada de fantasma: todo objeto tem corpo do tamanho que aparece
+// caixas certas para objetos compridos: [meia largura, meia profundidade, desvio z] ou lista de postes
+const CORPO={ponto:[1.6,.3,-.32],bench:[.85,.27,-.03],mesa:[.8,.72,0],barr:[.9,.22,0],caixa:[.41,.41,0],carrinho:[.8,.46,0],dump:[1.04,.6,0],cad:[.3,.62,0],barco:[.82,2.2,0],bomba:[.46,.32,0],orelhao:[.3,.36,.1],lixeira:[.3,.3,0],
+ pranchas:[1.35,.28,0],caiaque:[.42,1.7,0],caixote:[.5,.33,0],florC:[.7,.33,0],cavalete:[.37,.32,0],banca:[1.62,.9,-.18],feira:[1.38,.62,0],bicis:[1.12,.55,0],totem:[.64,.2,0],churras:[.57,.34,0],casinha:[.5,.58,0],castelo:[.75,.65,0],escorrega:[.37,1.5,0],
+ varal:{x:[-3.5,3.5],r:.16},varalB:{x:[-3.5,3.5],r:.12},varalR:{x:[-2,2],r:.1},redeV:{x:[-3.4,3.4],r:.12},balanco:{x:[-1.45,1.45],r:.2,hz:.8}};
+{const b=prop;prop=function(n,x,z,yaw=0,o={}){const p=b(n,x,z,yaw,o),C=CORPO[n];if(!p||!C||p.d.wall)return p;const c=cos(yaw),s=sin(yaw),h=p.d.h,ant=p.col;unhash(ant);const k=CUR.cols.indexOf(ant);if(k>=0)CUR.cols.splice(k,1);if(Array.isArray(C)){const q=addBox(x+s*C[2],z+c*C[2],yaw,C[0],C[1],h,p.y>1?p.y:0);q.prop=p;p.col=q}else for(const a of C.x){const q=C.hz?addBox(x+c*a,z-s*a,yaw,C.r,C.hz,h):addCirc(x+c*a,z-s*a,C.r,h);q.prop=p;if(p.col===ant)p.col=q}return p}}
+// o que foi desenhado no lote e não tem corpo ganha um: varre a malha entre o joelho e o peito
+const SGS=.35,SGN=300,SGR=new Uint8Array(SGN*SGN);
+function solidifica(c){const mb=c.mb;if(!mb||!mb.n)return 0;const f=mb.f,u=mb.u8,X0=c.x-SGN*SGS/2,Z0=c.z-SGN*SGS/2;SGR.fill(0);const mk=[];
+ for(let t=0;t+2<mb.n;t+=3){const a=t*7,b=a+7,e=a+14,m=u[t*STRIDE+19];if(m===LEAF||m===GRASS||m===WATER||m===SAND||m===HEAD||m===TAIL)continue;const y0=f[a+1],y1=f[b+1],y2=f[e+1],mn=min(y0,y1,y2),mx=max(y0,y1,y2);if(mn>9||mx<.42)continue;const ax=f[a],az=f[a+2],bx=f[b],bz=f[b+2],cx=f[e],cz=f[e+2],g=terr((ax+bx+cx)/3,(az+bz+cz)/3),lo=g+.45,hi=g+1.3;if(mx<lo||mn>hi)continue;
+  const L=max(hyp(bx-ax,y1-y0,bz-az),hyp(cx-ax,y2-y0,cz-az),hyp(cx-bx,y2-y1,cz-bz)),n=min(60,max(1,Math.ceil(L/.3)));for(let i=0;i<=n;i++)for(let j=0;j<=n-i;j++){const p=i/n,q=j/n,r=1-p-q,y=y0*r+y1*p+y2*q;if(y<lo||y>hi)continue;const k=floor((ax*r+bx*p+cx*q-X0)/SGS),l=floor((az*r+bz*p+cz*q-Z0)/SGS);if(k<0||l<0||k>=SGN||l>=SGN)continue;const o=l*SGN+k;if(!SGR[o]){SGR[o]=1;mk.push(o)}}}
+ for(const o of mk){const x=X0+(o%SGN+.5)*SGS,z=Z0+(floor(o/SGN)+.5)*SGS;let ok=true;near(x,z,.3,q=>{if(ok&&!q.tree&&pushOut(x,z,.24,q))ok=false});if(ok)for(const d of c.doors){const dx=x-d.x,dz=z-d.z,w=dx*d.nx+dz*d.nz,v=abs(dx*d.nz-dz*d.nx);if(w>-1.4&&w<4&&v<.95){ok=false;break}}if(ok&&platH&&platH(x,z))ok=false;if(!ok)SGR[o]=0}
+ let n=0;for(const o of mk){if(SGR[o]!==1)continue;const i=o%SGN,j=floor(o/SGN);let w=1,h=1;while(i+w<SGN&&SGR[o+w]===1&&w<40)w++;const lin2=r=>{for(let k=0;k<w;k++)if(SGR[(j+r)*SGN+i+k]!==1)return false;return true};while(j+h<SGN&&h<40&&lin2(h))h++;for(let r=0;r<h;r++)for(let k=0;k<w;k++)SGR[(j+r)*SGN+i+k]=2;const x=X0+(i+w/2)*SGS,z=Z0+(j+h/2)*SGS,q=addBox(x,z,0,max(.1,w*SGS/2-.08),max(.1,h*SGS/2-.08),1.35,max(0,terr(x,z)));q.auto=1;n++}
+ return n}
+const platH=(x,z)=>{const l=pHash.get(floor(x/PC)*1000+floor(z/PC));if(l)for(const p of l){const dx=x-p.x,dz=z-p.z;if(abs(dx*p.c-dz*p.s)<p.hx+.5&&abs(dx*p.s+dz*p.c)<p.hz+.5)return true}return false};

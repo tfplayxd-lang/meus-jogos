@@ -158,6 +158,12 @@ Não tem etapa de montagem: edite os arquivos de `costa-caju/` e recarregue a p�
 - `inside.js`, `plantas.js`, `casas.js`: interiores, estilos de casa e jogos dentro de casa
 - `golpes.js`: derrubar da moto e polícia que arranca do carro
 - `eventos.js`, `historia.js`, `missoes.js`: eventos raros, cenas e missões
+- `celular.js`, `reacao.js`, `explosao.js`, `solido.js`: celular com aplicativos, reação dos moradores, explosões e colisões
+- `obras.js`, `dia.js`, `tuning.js`, `lar.js`: obras na rua, cenas do cotidiano, carros tunados e casa própria
+- `esgoto.js`, `pesca.js`: esgoto com o covil do jacaré e pescaria
+- `misterio.js`, `enigma.js`: casos, enigmas, detetive e marcadores no mapa
+- `trabalho.js`: motorista, entregador, oficina, caixa e cozinha
+- `fala.js`, `som.js`: balões de conversa e todos os sons, feitos em código
 
 ## Progresso salvo
 
